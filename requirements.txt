@@ -1,0 +1,15 @@
+# Install PyTorch FIRST (see README step 3), then:  pip install -r requirements.txt
+streamlit>=1.46
+monai>=1.3
+nibabel
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+pillow
+pypdf
+google-genai
+sentence-transformers
+markdown
+python-dotenv
