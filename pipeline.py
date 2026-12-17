@@ -33,12 +33,13 @@ from monai.networks.nets import SegResNet
 from monai.transforms import (Compose, ConcatItemsd, CropForegroundd, EnsureChannelFirstd, EnsureTyped,
                               LoadImaged, NormalizeIntensityd, ResizeD)
 from PIL import Image
+from conformance import run_conformance
 from pypdf import PdfReader
 from scipy.ndimage import binary_erosion, distance_transform_edt, label as cc_label
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-PIPELINE_VERSION = "v4-local (preprocessing matched to training script)"
+PIPELINE_VERSION = "v7-local (guideline conformance check)"
 
 MODALITIES = ["t1n", "t1c", "t2w", "t2f"]
 MODALITY_TOKENS = MODALITIES
@@ -77,6 +78,16 @@ class Config:
     force_overlays: bool = False
     self_audit: bool = True
     gemini_api_key: str = ""
+    conf_min_diff: float = 0.5                # conformance: min intensity difference, in SD units
+    conf_adj_vox: int = 3                     # conformance: "around the tumor" means within this many voxels
+    conf_adj_share: float = 0.5               # conformance: share of the core that must be near edema
+    llm_queries: bool = False                  # let Gemini write extra search queries from the findings
+    use_figures: bool = True                  # multimodal retrieval of figures from the guideline PDFs
+    figure_embed_model: str = "clip-ViT-B-32" # text and images share one embedding space
+    fig_top: int = 2                          # figures kept per query
+    fig_min_text: float = 0.20                # min CLIP similarity, text query -> figure
+    fig_min_image: float = 0.50               # min CLIP similarity, overlay image -> figure
+    min_fig_side: int = 120                   # ignore tiny icons and logos (pixels)
 
     @property
     def base(self):
@@ -101,6 +112,18 @@ class Config:
     @property
     def emb_file(self):
         return self.base / "chunk_embeddings_v2.npz"
+
+    @property
+    def fig_dir(self):
+        return self.base / "extracted_figures"
+
+    @property
+    def fig_manifest(self):
+        return self.base / "figures_manifest.json"
+
+    @property
+    def fig_emb_file(self):
+        return self.base / "figure_embeddings.npz"
 
     @property
     def checkpoint_path(self):
@@ -640,6 +663,200 @@ def retrieve_topic(cfg, retriever, doc_chunks, name, queries, keywords):
 
 
 # =====================================================================
+#  QUERY CONSTRUCTION: search queries are built from THIS case's findings
+#  1) a small fixed base per topic (so every region is always covered)
+#  2) queries added by rules when the findings show something specific
+#     (a missed region, over/under-estimation, low confidence, fragmented lesion)
+#  3) queries written by Gemini from the structured findings (optional)
+# =====================================================================
+REGION_KEYS = {1: ("region_non_enhancing_core", "non_enhancing_core", "non-enhancing tumor core"),
+               2: ("region_edema", "edema", "peritumoral edema"),
+               3: ("region_enhancing_tumor", "enhancing_tumor", "enhancing tumor")}
+
+
+def build_topics(cfg, predicted, metrics, lesion, confidence, region_names):
+    topics = {k: {"label": v["label"], "keywords": list(v["keywords"]), "queries": list(v["queries"])}
+              for k, v in TOPICS.items()}
+    topics["case_pattern"] = {"label": None, "keywords": list(GENERIC_KEYWORDS),
+                              "queries": ["MRI appearance of brain tumor with "
+                                          + (", ".join(region_names) or "no segmented regions")]}
+    qlog = [{"topic": k, "query": q,
+             "source": "built from the regions the model predicted" if k == "case_pattern" else "fixed base query"}
+            for k, v in topics.items() for q in v["queries"]]
+
+    def add(topic, query):
+        if query not in topics[topic]["queries"]:
+            topics[topic]["queries"].append(query)
+            qlog.append({"topic": topic, "query": query, "source": "added by a rule from this case's findings"})
+
+    low_key = f"fraction_below_{cfg.low_prob}"
+    for lab, (tname, ckey, phrase) in REGION_KEYS.items():
+        m = (metrics.get("per_class") or {}).get(ckey)
+        if m:
+            vd = m.get("volume_diff_pct")
+            if m["gt_ml"] > 0 and m["pred_ml"] == 0:
+                add(tname, f"{phrase} small or subtle on MRI and often missed by automated segmentation")
+            elif m["pred_ml"] > 0 and m["gt_ml"] == 0:
+                add(tname, f"false positive {phrase} segmentation, causes and mimics on MRI")
+            elif vd is not None and vd > 25:
+                add(tname, f"overestimation of {phrase} volume by automated segmentation")
+            elif vd is not None and vd < -25:
+                add(tname, f"underestimation of {phrase} volume by automated segmentation")
+        c = confidence.get(ckey) if confidence.get("available") else None
+        if c and c.get(low_key, 0) > 0.3:
+            add(tname, f"uncertain boundaries and low contrast of {phrase} on MRI")
+    if 3 in predicted and 1 not in predicted:
+        add("case_pattern", "enhancing tumor without a necrotic core imaging features")
+    if lesion.get("n_connected_components", 0) > 1:
+        add("case_pattern", "multifocal or multicomponent brain tumor on MRI")
+    if any((m or {}).get("dice") is not None and m["dice"] < cfg.dice_fair
+           for m in (metrics.get("per_class") or {}).values()):
+        add("segmentation_limitations", "why small tumor subregions get low Dice in automated segmentation")
+    return topics, qlog
+
+
+def llm_queries(cfg, client, findings_json, log=_noop):
+    """Gemini writes a few extra retrieval queries from the structured findings (no patient identifiers)."""
+    from google.genai import types
+    prompt = ("You write search queries for a library of radiology guideline PDFs. Below are the structured findings "
+              "of an automated brain tumor segmentation. Write 4 to 6 short queries (6 to 16 words each) that would "
+              "retrieve guideline text useful for explaining THIS case: the regions found, discrepancies, uncertainty "
+              "and limitations. Return JSON only: "
+              '{"queries":[{"query":"...","keywords":["3 to 6 lowercase words a relevant passage should contain"]}]}'
+              "\n\n" + findings_json)
+    raw, _ = call_gemini(client, cfg.model, [types.Part.from_text(text=prompt)], "You output valid JSON only.",
+                         json_mode=True, temperature=0.2, log=log)
+    data = parse_json(raw) or {}
+    out = []
+    for q in data.get("queries", [])[:6]:
+        if isinstance(q, dict) and isinstance(q.get("query"), str) and 15 <= len(q["query"]) <= 220:
+            kws = [str(k).lower() for k in q.get("keywords", []) if isinstance(k, str)][:6]
+            out.append({"query": q["query"].strip(), "keywords": kws or list(GENERIC_KEYWORDS)})
+    return out
+
+
+# =====================================================================
+#  STEP 2b: FIGURES FROM THE GUIDELINE PDFs + CROSS-MODAL (CLIP) RETRIEVAL
+#  Text queries and the MRI overlay image are both matched against guideline figures.
+# =====================================================================
+MAX_FIGURES = 400
+
+
+def _page_caption(page_text, limit=240):
+    for ln in page_text.splitlines():
+        s = ln.strip()
+        if re.match(r"^fig(ure)?\.?\s*\d+", s, re.I):
+            return s[:limit]
+    return ""
+
+
+def stage_extract_figures(cfg, log=_noop):
+    """Pull embedded images out of the guideline PDFs (skips tiny images and duplicates)."""
+    if not cfg.pdf_dir.exists():
+        return []
+    pdfs = sorted(p for p in cfg.pdf_dir.rglob("*") if p.suffix.lower() == ".pdf")
+    newest_pdf = max((p.stat().st_mtime for p in pdfs), default=0.0)
+    if cfg.fig_manifest.exists() and cfg.fig_manifest.stat().st_mtime >= newest_pdf:
+        figs = [f for f in json.loads(cfg.fig_manifest.read_text(encoding="utf-8")) if Path(f["path"]).exists()]
+        if figs:
+            log(f"figures: {len(figs)} (cached)")
+            return figs
+    cfg.fig_dir.mkdir(parents=True, exist_ok=True)
+    figs, seen = [], set()
+    for pdf in pdfs:
+        try:
+            reader = PdfReader(str(pdf))
+        except Exception as e:
+            log(f"figures: could not open {pdf.name}: {e}")
+            continue
+        for pno, page in enumerate(reader.pages, 1):
+            if len(figs) >= MAX_FIGURES:
+                break
+            try:
+                imgs = list(page.images)
+            except Exception:
+                continue
+            if not imgs:
+                continue
+            try:
+                ptxt = page.extract_text() or ""
+            except Exception:
+                ptxt = ""
+            cap = _page_caption(ptxt)
+            for k, im in enumerate(imgs):
+                try:
+                    pil = im.image.convert("RGB")
+                except Exception:
+                    continue
+                if min(pil.size) < cfg.min_fig_side:
+                    continue
+                h = hashlib.md5(pil.resize((16, 16)).tobytes()).hexdigest()
+                if h in seen:
+                    continue
+                seen.add(h)
+                out = cfg.fig_dir / f"{pdf.stem}_p{pno}_{k}.png"
+                pil.save(out)
+                figs.append({"source": str(pdf.relative_to(cfg.pdf_dir)), "page": pno, "path": str(out),
+                             "caption": cap or " ".join(ptxt.split())[:200], "size": list(pil.size)})
+    cfg.fig_manifest.write_text(J(figs), encoding="utf-8")
+    log(f"figures extracted from the PDFs: {len(figs)}")
+    return figs
+
+
+class FigureRetriever:
+    """CLIP embeds figures (images) and queries (text OR image) into the same space."""
+
+    def __init__(self, cfg, figs, log=_noop):
+        from sentence_transformers import SentenceTransformer
+        self.figs = figs
+        self.enc = SentenceTransformer(cfg.figure_embed_model)
+        key = hashlib.md5((cfg.figure_embed_model + "||".join(f["path"] for f in figs)).encode("utf-8")).hexdigest()
+        if cfg.fig_emb_file.exists() and str(np.load(cfg.fig_emb_file, allow_pickle=True)["key"]) == key:
+            self.emb = np.load(cfg.fig_emb_file, allow_pickle=True)["emb"]
+            log("figure embeddings loaded from cache")
+        else:
+            imgs = [Image.open(f["path"]).convert("RGB") for f in figs]
+            self.emb = self.enc.encode(imgs, normalize_embeddings=True, batch_size=16, show_progress_bar=False)
+            np.savez(cfg.fig_emb_file, emb=self.emb, key=key)
+            log("figure embeddings computed and cached")
+
+    def _top(self, q, top_n):
+        s = self.emb @ q
+        return [{"idx": int(i), "score": float(s[i])} for i in np.argsort(-s)[:top_n]]
+
+    def search_text(self, query, top_n=3):
+        return self._top(self.enc.encode([query], normalize_embeddings=True, show_progress_bar=False)[0], top_n)
+
+    def search_image(self, pil_image, top_n=3):
+        return self._top(self.enc.encode([pil_image], normalize_embeddings=True, show_progress_bar=False)[0], top_n)
+
+
+_FIG_CACHE = {}
+
+
+def get_figure_retriever(cfg, log=_noop):
+    """Returns a FigureRetriever, or None if disabled or the PDFs have no usable figures."""
+    if not cfg.use_figures:
+        log("figure retrieval is switched off")
+        return None
+    try:
+        figs = stage_extract_figures(cfg, log)
+        if not figs:
+            log("no usable figures in the guideline PDFs; retrieval will be text-only")
+            return None
+        sig = hashlib.md5((cfg.figure_embed_model + "||".join(f["path"] for f in figs)).encode("utf-8")).hexdigest()
+        if sig in _FIG_CACHE:
+            return _FIG_CACHE[sig]
+        r = FigureRetriever(cfg, figs, log)
+        _FIG_CACHE.clear()
+        _FIG_CACHE[sig] = r
+        return r
+    except Exception as e:
+        log(f"figure retrieval unavailable, continuing with text-only retrieval: {e}")
+        return None
+
+
+# =====================================================================
 #  STEP 3: IMAGE / METRIC HELPERS + GEMINI
 # =====================================================================
 def load_int(path):
@@ -836,6 +1053,8 @@ Rules:
 - If a region was not predicted, say the model did not predict it. Do not say it is absent.
 - Use the slice facts for what the overlays show. Colors: red = label 1, green = label 2, yellow = label 3.
 - State limitations of automated segmentation and the need for radiologist review and clinical correlation.
+- Guideline figures may be shown as images labelled [FIG n]. You may cite them with evidence_type "figure" and fig_ids to say what a figure illustrates and whether the overlay looks consistent with it. Never say a figure proves or confirms the model's segmentation. If no figures are provided, do not use evidence_type "figure".
+- The guideline conformance results are computed by code from the MRI and the mask. You may refer to them qualitatively, but never change or contradict them.
 - Respond with valid JSON only, in exactly the schema requested."""
 
 TASK_PROMPT = """## TASK
@@ -844,9 +1063,10 @@ Return ONLY valid JSON with this schema:
   "model_derived_finding": "neutral 2-4 sentence summary of which regions the model segmented",
   "claims": [
     {"claim": "one testable statement about the finding or a region",
-     "topic": "one of: region_edema, region_non_enhancing_core, region_enhancing_tumor, segmentation_limitations, clinical_correlation, case_pattern, other",
-     "evidence_type": "guideline | metrics | overlay | rule",
+     "topic": "one of: region_edema, region_non_enhancing_core, region_enhancing_tumor, segmentation_limitations, clinical_correlation, case_pattern, case_specific, other",
+     "evidence_type": "guideline | metrics | overlay | figure | rule",
      "doc_ids": [integers, empty unless evidence_type is guideline],
+     "fig_ids": [integers, empty unless evidence_type is figure],
      "supporting_quote": "verbatim quote from the cited excerpt, or empty string",
      "verdict": "SUPPORTED | PARTIALLY SUPPORTED | NOT SUPPORTED | INSUFFICIENT EVIDENCE",
      "comment": "one sentence reason"}
@@ -861,7 +1081,13 @@ Include at least one claim per region (predicted or not) and one on limitations.
 # =====================================================================
 #  STEP 4: PER-CASE REPORT
 # =====================================================================
-def process_case(cfg, case_id, client, doc_chunks, retriever, log=_noop):
+def _cited(c):
+    ids = [f"[DOC {d}]" for d in c.get("doc_ids", []) if isinstance(d, int)]
+    ids += [f"[FIG {d}]" for d in c.get("fig_ids", []) if isinstance(d, int)]
+    return ", ".join(ids) or "-"
+
+
+def process_case(cfg, case_id, client, doc_chunks, retriever, log=_noop, fig_retriever=None):
     from google.genai import types
 
     cf = case_files(cfg, case_id)
@@ -973,9 +1199,23 @@ def process_case(cfg, case_id, client, doc_chunks, retriever, log=_noop):
     checks = checks or ["No rule-based inconsistencies flagged."]
 
     region_names = [LABEL_NAMES[l] for l in predicted if l != 0]
-    topics = dict(TOPICS)
-    topics["case_pattern"] = {"label": None, "keywords": GENERIC_KEYWORDS,
-                              "queries": ["MRI appearance of brain tumor with " + (", ".join(region_names) or "no segmented regions")]}
+    topics, qlog = build_topics(cfg, predicted, metrics, lesion, confidence, region_names)
+    if cfg.llm_queries:
+        try:
+            findings_for_queries = {
+                "regions_predicted": region_names,
+                "regions_not_predicted": [LABEL_NAMES[l] for l in (1, 2, 3) if l not in predicted],
+                "per_region": {k: {"dice": m["dice"], "predicted_ml": m["pred_ml"], "ground_truth_ml": m["gt_ml"],
+                                   "volume_diff_pct": m["volume_diff_pct"]}
+                               for k, m in (metrics.get("per_class") or {}).items()},
+                "lesion_components": lesion.get("n_connected_components", 0),
+                "confidence": confidence, "rule_flags": checks}
+            for n_, q_ in enumerate(llm_queries(cfg, client, J(findings_for_queries), log), 1):
+                topics[f"case_q{n_}"] = {"label": None, "keywords": q_["keywords"], "queries": [q_["query"]]}
+                qlog.append({"topic": f"case_q{n_}", "query": q_["query"], "source": "written by Gemini from the findings"})
+        except Exception as e:
+            log(f"Gemini query writing skipped: {e}")
+    log(f"search queries for this case: {len(qlog)}")
     docs, doc_index, topic_docs = [], {}, {}
     for tname, tcfg in topics.items():
         ids = []
@@ -1010,6 +1250,54 @@ def process_case(cfg, case_id, client, doc_chunks, retriever, log=_noop):
                 img = np.asanyarray(nib.load(str(mri_files[m])).dataobj).astype(np.float32)
                 draw_montage(m, img, pred, gt, panels, spacing, out)
             overlay_paths.append(out)
+
+    # ---- guideline conformance: retrieve the standard finding, measure it on the MRI, no LLM involved ----
+    mri_arrays = {m: np.asanyarray(nib.load(str(f)).dataobj).astype(np.float32)
+                  for m, f in mri_files.items() if m in ("t1n", "t1c", "t2f")}
+    conf_rows, conf_sum = run_conformance(retriever.search, doc_chunks, mri_arrays, pred, gt,
+                                          min_diff=cfg.conf_min_diff, adj_vox=cfg.conf_adj_vox,
+                                          adj_share=cfg.conf_adj_share)
+    conf_str = conf_sum["text"]
+    log("guideline conformance: " + conf_str)
+    conf_text = ("## EVIDENCE 6: Guideline conformance check (computed by code)\n"
+                 "Each row is a standard finding stated in the guidelines (sentence retrieved verbatim), tested on this "
+                 "patient's MRI and the model's mask. Results are final; refer to them, do not recompute or change them.\n"
+                 + J([{k: r[k] for k in ("region", "criterion", "guideline_quote", "measured_model", "measured_gt",
+                                         "threshold_text", "result", "gt_passes")} for r in conf_rows]))
+
+    # ---- multimodal retrieval: guideline FIGURES via text->image and overlay image->image search ----
+    figs_used = []
+    if fig_retriever is not None:
+        cand = {}
+
+        def _keep(hits, thr, via):
+            for h in hits:
+                if h["score"] >= thr and (h["idx"] not in cand or h["score"] > cand[h["idx"]]["score"]):
+                    cand[h["idx"]] = {"score": h["score"], "via": via}
+
+        for tname, tcfg in topics.items():
+            if tname in ("segmentation_limitations", "clinical_correlation"):
+                continue
+            if tcfg["label"] is not None and tcfg["label"] not in predicted:
+                continue
+            _keep(fig_retriever.search_text(tcfg["queries"][0], cfg.fig_top), cfg.fig_min_text, f"text query: {tname}")
+        if overlay_paths:
+            _keep(fig_retriever.search_image(Image.open(overlay_paths[0]).convert("RGB"), cfg.fig_top),
+                  cfg.fig_min_image, "overlay image")
+        for n_, (idx_, v_) in enumerate(sorted(cand.items(), key=lambda kv: -kv[1]["score"])[:6], 1):
+            m_ = fig_retriever.figs[idx_]
+            figs_used.append({"id": n_, "source": m_["source"], "page": m_["page"], "path": m_["path"],
+                              "caption": m_.get("caption", ""), "score": round(float(v_["score"]), 3), "via": v_["via"]})
+        log(f"figures retrieved: {len(figs_used)}")
+    fig_by_id = {f["id"]: f for f in figs_used}
+    if figs_used:
+        fig_text = ("## EVIDENCE 5: Guideline figures retrieved by cross-modal (CLIP) search\n"
+                    "Each is shown as an image labelled [FIG n]. Captions are page text near the figure and may be imprecise.\n"
+                    + "\n".join(f"- [FIG {f['id']}] source={f['source']} page={f['page']} caption={f['caption']!r} "
+                                f"(score {f['score']}, via {f['via']})" for f in figs_used))
+    else:
+        fig_text = ('## EVIDENCE 5: Guideline figures\nNo guideline figures were retrieved. '
+                    'Do not use evidence_type "figure".')
 
     features_for_prompt = json.loads(J(rag_features))
     features_for_prompt.get("images", {}).pop("overlays", None)
@@ -1047,6 +1335,12 @@ def process_case(cfg, case_id, client, doc_chunks, retriever, log=_noop):
     if not overlay_paths:
         parts.append(types.Part.from_text(text="No overlay images are available; state that visual review was not possible."))
     parts.append(types.Part.from_text(text=text_parts[4]))
+    parts.append(types.Part.from_text(text=fig_text))
+    parts.append(types.Part.from_text(text=conf_text))
+    for f in figs_used:
+        parts.append(types.Part.from_text(text=f"Image: [FIG {f['id']}]"))
+        parts.append(types.Part.from_bytes(data=to_png_bytes(f["path"], 900), mime_type="image/png"))
+    text_parts.extend([fig_text, conf_text])
     parts.append(types.Part.from_text(text=TASK_PROMPT))
 
     log("asking Gemini for the structured report ...")
@@ -1085,6 +1379,15 @@ def process_case(cfg, case_id, client, doc_chunks, retriever, log=_noop):
                 else:
                     verdict = "INSUFFICIENT EVIDENCE"
                     checks_c.append("quote NOT found in cited excerpt")
+        elif etype == "figure":
+            fids = [i for i in c.get("fig_ids", []) if isinstance(i, int) and i in fig_by_id]
+            if not fids:
+                verdict = "INSUFFICIENT EVIDENCE"
+                checks_c.append("no valid [FIG n] cited")
+            else:
+                if verdict == "SUPPORTED":
+                    verdict = "PARTIALLY SUPPORTED"
+                checks_c.append("figure retrieved by CLIP; whether it matches is the LLM's visual judgement, so capped at partial")
         else:
             checks_c.append("not machine-verified (see code-computed tables)")
         verified.append({**c, "llm_verdict": orig, "final_verdict": verdict, "verification": "; ".join(checks_c)})
@@ -1128,7 +1431,8 @@ def process_case(cfg, case_id, client, doc_chunks, retriever, log=_noop):
                "guideline_claims_verified": f"{g_ok}/{len(g_claims)}",
                "topics_without_guideline_coverage": [t for t, i in topic_docs.items() if not i],
                "rule_flags": [c for c in checks if not c.startswith("No rule-based")],
-               "integrity_ok": integrity == [integrity_ok_msg]}
+               "integrity_ok": integrity == [integrity_ok_msg],
+               "conformance": conf_str}
 
     ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     reg_rows = []
@@ -1140,7 +1444,7 @@ def process_case(cfg, case_id, client, doc_chunks, retriever, log=_noop):
     metrics_md = (md_table(["Region", "Dice", "IoU", "Sens.", "Prec.", "HD95 mm", "Pred mL", "GT mL", "Vol diff %", "Code verdict"],
                            reg_rows) if reg_rows else f"_{metrics.get('note', 'No metrics.')}_")
     claim_rows = [[i + 1, c.get("topic", ""), c.get("evidence_type", ""), c.get("claim", ""),
-                   ", ".join(f"[DOC {d}]" for d in c.get("doc_ids", []) if isinstance(d, int)) or "-",
+                   _cited(c),
                    c["llm_verdict"], c["final_verdict"], c["verification"]] for i, c in enumerate(verified)]
     claims_md = md_table(["#", "Topic", "Evidence", "Claim", "Cited", "LLM verdict", "Final verdict", "Verification"], claim_rows)
     cov_md = md_table(["Topic", "Guideline coverage"],
@@ -1157,6 +1461,15 @@ def process_case(cfg, case_id, client, doc_chunks, retriever, log=_noop):
     warn_md = "\n".join(f"- {w}" for w in warn) or "- No automatic warnings."
     src_md = "\n".join(f"- [DOC {d['id']}] {d['source']} p.{d['page']} (dense {d['dense']}, tfidf {d['tfidf']})" for d in docs) or "- none"
     overlay_md = "\n".join("- " + str(p) for p in overlay_paths) or "- none"
+    conf_md = md_table(["Region", "Standard finding", "What the guideline says", "Model", "Ground truth", "Needs", "Result", "Expert mask passes?"],
+                       [[r["region"], r["criterion"],
+                         (f'"{r["guideline_quote"]}" ({r["source"]}, p.{r["page"]})' if r["guideline_quote"]
+                          else "no sentence in the guideline PDFs states this"),
+                         fmt(r["measured_model"]), fmt(r["measured_gt"]), r["threshold_text"],
+                         r["result"] + (f" ({r['note']})" if r["note"] else ""), r["gt_passes"]] for r in conf_rows])
+    qry_md = md_table(["Topic", "Search query", "How it was made"], [[q["topic"], q["query"], q["source"]] for q in qlog])
+    fig_md = "\n".join(f"- [FIG {f['id']}] {f['source']} p.{f['page']} (score {f['score']}, via {f['via']})"
+                       for f in figs_used) or "- none (no figures retrieved, or figure retrieval is off)"
     fence = "`" * 3
     seg_v, seg_r = overall["segmentation_vs_ground_truth"]["verdict"], overall["segmentation_vs_ground_truth"]["reason"]
     uncovered = ", ".join(overall["topics_without_guideline_coverage"]) or "none"
@@ -1170,6 +1483,7 @@ def process_case(cfg, case_id, client, doc_chunks, retriever, log=_noop):
         f"> narrative text is LLM-generated and must be reviewed by a qualified radiologist with clinical correlation.\n\n"
         f"## 1. Overall status (computed in code)\n"
         f"- Segmentation vs ground truth (whole tumor): **{seg_v}** ({seg_r})\n"
+        f"- Guideline conformance (model output vs standard findings): **{overall['conformance']}**\n"
         f"- Guideline claims verified: **{overall['guideline_claims_verified']}**\n"
         f"- Topics with no guideline coverage: {uncovered}\n"
         f"- Rule-based flags: {rule_flags}\n"
@@ -1178,13 +1492,17 @@ def process_case(cfg, case_id, client, doc_chunks, retriever, log=_noop):
         f"## 3. Quantitative validation\n_Geometry: {geometry_note}._\n\n{metrics_md}\n\n"
         f"Lesion descriptors: `{J(lesion, None)}`\n\n"
         f"Model probability confidence: `{J(confidence, None)}`\n\n"
-        f"## 4. Claim-by-claim validation\n{claims_md}\n\n"
+        f"## 4. Guideline conformance: model output vs standard findings\n"
+        f"_Each row is a finding the guidelines state (sentence retrieved verbatim). Code measures it on this patient's MRI and the model's mask. "
+        f"The ground-truth column shows whether the expert mask passes the same test. No LLM judges this section._\n\n{conf_md}\n\n"
+        f"## 5. Claim-by-claim validation\n{claims_md}\n\n"
         f"### Guideline coverage per topic\n{cov_md}\n\n"
-        f"## 5. Visual observations\n{data.get('visual_observations', '')}\n\n"
-        f"## 6. Discrepancies and limitations\n{data.get('discrepancies_and_limitations', '')}\n\n"
-        f"## 7. Overall conclusion (not a diagnosis)\n{data.get('overall_conclusion', '')}\n\n"
-        f"## 8. Automatic verification warnings\n{warn_md}\n\n"
+        f"## 6. Visual observations\n{data.get('visual_observations', '')}\n\n"
+        f"## 7. Discrepancies and limitations\n{data.get('discrepancies_and_limitations', '')}\n\n"
+        f"## 8. Overall conclusion (not a diagnosis)\n{data.get('overall_conclusion', '')}\n\n"
+        f"## 9. Automatic verification warnings\n{warn_md}\n\n"
         f"## Appendix A: Guideline excerpts used\n{src_md}\n\n"
+        f"### Retrieved guideline figures (cross-modal search)\n{fig_md}\n\n"
         f"## Appendix B: Overlay images\n{overlay_md}\n\n"
         f"## Appendix C: Slice facts\n{fence}json\n{J(slice_facts)}\n{fence}\n\n"
         f"## Appendix D: Self-audit (LLM, text evidence only)\n{fence}json\n{J(audit) if audit else 'not run'}\n{fence}\n"
@@ -1202,12 +1520,14 @@ def process_case(cfg, case_id, client, doc_chunks, retriever, log=_noop):
                "guideline_claims_verified": g_ok, "guideline_claims_total": len(g_claims),
                "uncovered_topics": len(overall["topics_without_guideline_coverage"]),
                "rule_flags": len(overall["rule_flags"]), "integrity_ok": overall["integrity_ok"],
-               "unmatched_numbers": len(unmatched), "dx_wording_hits": len(dx_hits), "error": ""}
+               "unmatched_numbers": len(unmatched), "dx_wording_hits": len(dx_hits),
+               "figures_retrieved": len(figs_used), "conformance": conf_str, "error": ""}
     result_path.write_text(J({"summary": summary, "metrics": metrics, "overall": overall, "claims": verified,
                               "model_finding": model_finding, "derived": derived, "docs": docs, "audit": audit,
                               "warnings": warn, "llm_output": data, "system_prompt": SYSTEM_PROMPT,
                               "model": cfg.model, "timestamp": ts, "lesion": lesion, "confidence": confidence,
-                              "geometry_note": geometry_note, "topic_docs": topic_docs}), encoding="utf-8")
+                              "geometry_note": geometry_note, "topic_docs": topic_docs,
+                              "figures": figs_used, "queries": qlog, "conformance": conf_rows}), encoding="utf-8")
     log(f"saved: {report_path}")
     return summary
 
@@ -1215,7 +1535,7 @@ def process_case(cfg, case_id, client, doc_chunks, retriever, log=_noop):
 # =====================================================================
 #  ORCHESTRATOR
 # =====================================================================
-STAGES = ["Segmentation", "Guideline text", "Retriever", "Report"]
+STAGES = ["Segmentation", "Guideline text", "Guideline figures", "Retriever", "Report"]
 
 
 def run_pipeline(cfg, mode="full", log=_noop, stage=_noop):
@@ -1229,9 +1549,12 @@ def run_pipeline(cfg, mode="full", log=_noop, stage=_noop):
         stage(1, len(STAGES), STAGES[1])
         stage_extract_pdfs(cfg, log)
         stage(2, len(STAGES), STAGES[2])
-        doc_chunks, retriever = get_retriever(cfg, log)
+        fig_retriever = get_figure_retriever(cfg, log)
         stage(3, len(STAGES), STAGES[3])
+        doc_chunks, retriever = get_retriever(cfg, log)
+        stage(4, len(STAGES), STAGES[4])
         client = make_client(cfg.gemini_api_key)
-        summary = process_case(cfg, cfg.patient_id.strip(), client, doc_chunks, retriever, log)
+        summary = process_case(cfg, cfg.patient_id.strip(), client, doc_chunks, retriever, log,
+                               fig_retriever=fig_retriever)
     log(f"finished in {time.time() - t0:.0f}s")
     return summary

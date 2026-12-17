@@ -47,7 +47,9 @@ h1, h2, h3, h4, .cb-title, .cb-brand, .cb-big { font-family: 'Newsreader', Georg
 h2 { font-size: 1.55rem; margin-top: 1.4rem; }
 h3 { font-size: 1.2rem; }
 
-#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] { visibility: hidden; height: 0; }
+#MainMenu, footer, [data-testid="stDecoration"], [data-testid="stAppDeployButton"], .stDeployButton { visibility: hidden; }
+[data-testid="stSidebarCollapsedControl"], [data-testid="stExpandSidebarButton"] { visibility: visible !important; display: flex !important; }
+[data-testid="stSidebarCollapsedControl"] button, [data-testid="stExpandSidebarButton"] { color: #2E211A; }
 header[data-testid="stHeader"] { background: transparent; }
 .block-container { padding-top: 4.2rem; padding-bottom: 4rem; max-width: 1280px; }
 

@@ -1,0 +1,86 @@
+{
+  "patient": "BraTS-SSA-00010-000",
+  "checkpoint": "C:\\Users\\sanja\\OneDrive\\Pictures\\my projects\\Desktop\\cerebra\\data\\best_brats_ssa.pt",
+  "input_modalities": [
+    "t1n",
+    "t1c",
+    "t2w",
+    "t2f"
+  ],
+  "input_tensor_shape": [
+    1,
+    4,
+    96,
+    96,
+    64
+  ],
+  "prediction_shape": [
+    96,
+    96,
+    64
+  ],
+  "label_mapping": {
+    "0": "background",
+    "1": "necrotic_non_enhancing_tumor",
+    "2": "edema",
+    "3": "enhancing_tumor",
+    "status": "BraTS 2023 mapping; matches the training script, which reports Dice for labels 1, 2, 3 as core, edema, enhancing"
+  },
+  "predicted_labels": [
+    0,
+    2,
+    3
+  ],
+  "class_voxel_counts": {
+    "0": 558501,
+    "1": 0,
+    "2": 18488,
+    "3": 12835
+  },
+  "total_voxels": 589824,
+  "predicted_tumor_voxels": 31323,
+  "predicted_tumor_fraction": 0.053105672200520836,
+  "mean_tumor_confidence": 0.7082753777503967,
+  "ground_truth_available": true,
+  "geometry": {
+    "original_shape": [
+      240,
+      240,
+      155
+    ],
+    "original_voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cropped_shape_before_resize": [
+      135,
+      182,
+      137
+    ],
+    "model_input_size": [
+      96,
+      96,
+      64
+    ],
+    "effective_voxel_spacing_mm": [
+      1.4062,
+      1.8958,
+      2.1406
+    ],
+    "orientation_codes": [
+      "R",
+      "A",
+      "S"
+    ],
+    "note": "Prediction, resized MRI and resized ground truth share the model grid (brain crop resized to model_input_size). Spacing there is approximate."
+  },
+  "output_files": {
+    "prediction": "C:\\Users\\sanja\\OneDrive\\Pictures\\my projects\\Desktop\\cerebra\\data\\inference_results\\BraTS-SSA-00010-000\\prediction_resized.nii.gz"
+  },
+  "limitations": [
+    "Mean confidence does not establish segmentation accuracy.",
+    "The class mapping must be confirmed from the training code.",
+    "This output is not a clinical diagnosis."
+  ]
+}

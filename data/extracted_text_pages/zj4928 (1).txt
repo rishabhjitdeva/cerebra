@@ -1,0 +1,868 @@
+<<<PAGE 1>>>
+REVIEW ARTICLE
+The 2021 World Health Organization Classification of
+Tumors of the Central Nervous System: What
+Neuroradiologists Need to Know
+A.G. Osborn,
+ D.N. Louis,
+ T.Y. Poussaint,
+ L.L. Linscott, and
+ K.L. Salzman
+ABSTRACT
+SUMMARY: Neuroradiologists play a key role in brain tumor diagnosis and management. Staying current with the latest classiﬁcation sys-
+tems and diagnostic markers is important to provide optimal patient care. Publication of the 2016 World Health Organization
+Classiﬁcation of Tumors of the Central Nervous System introduced a paradigm shift in the diagnosis of CNS neoplasms. For the ﬁrst
+time, both histologic features and genetic alterations were incorporated into the diagnostic framework, classifying and grading brain
+tumors. The newly published 2021 World Health Organization Classiﬁcation of Tumors of the Central Nervous System, May 2021, 5th edi-
+tion, has added even more molecular features and updated pathologic diagnoses. We present, summarize, and illustrate the most salient
+aspects of the new 5th edition. We have selected the key “must know” topics for practicing neuroradiologists.
+ABBREVIATIONS: DGONC ¼ diffuse glioneuronal tumor with oligodendroglioma-like features and nuclear clusters; EPN ¼ ependymoma; ETMR ¼ embry-
+onal tumor with multilayered rosettes; FISH ¼ ﬂuorescence in situ hybridization; NEC ¼ not elsewhere classi ﬁed; NOS = not otherwise speci ﬁed; MB ¼ medul-
+loblastoma; MGNT ¼ myxoid glioneuronal tumor; MVNT ¼ multinodular and vacuolating neuronal tumor; PF ¼ posterior fossa; SC ¼ spinal cord; ST ¼
+supratentorial; WHO ¼ World Health Organization; IDH ¼ isocitrate dehydrogenase
+P
+ublication of the 2016 World Health Organization (WHO)
+Classification of Tumors of the Central Nervous System
+introduced a paradigm shift in the diagnosis of CNS neoplasms.
+For the first time, both histologic features and genetic alterations
+were incorporated into the diagnostic framework, classifying and
+grading brain tumors.
+The rapidly evolving molecular landscape demanded interim
+updates between WHO editions (typically every 7 years). In late
+2016, the Consortium to Inform Molecular and Practical
+Approaches to CNS Tumor Taxonomy (cIMPACT-NOW) was
+created under the sponsorship of the International Society of
+Neuropathology to provide such updates.1,2 To date, 7 updates3-10
+have been published to bridge the gap between the 4th edition
+and the newly published (May, 2021) 5th edition of the famed
+“blue book.”11
+We present, summarize, and illustrate the most salient
+aspects of the new 5th edition. We have selected the key “must
+know” topics for practicing neuroradiologists. The 2021 WHO
+Classification of Tumors of the Central Nervous System can be
+ordered in either print or digital form from the WHO website
+and should be part of every neuroradiologist ’s library.
+General Features and Recommendations
+Tumor Taxonomy and Nomenclature. Prior editions used the
+terms “entities” and “variants.” The current edition uses the
+terms “types” and “subtypes” and keeps tumor names as simple
+as possible. Newly recognized or redefined types and subtypes are
+summarized in the Online Supplemental Data.
+Tumor Grading. The 5th edition uses Arabic numerals instead of
+Roman numerals to conform to other WHO grading systems and
+decrease the likelihood of typographic errors when grading
+within types. Tumor grades are now designated specifically as
+CNS WHO grades 1–4( “CNS” is always added to distinguish the
+grading system from those of systemic neoplasms because CNS
+grading differs conceptually, eg, grading of diffuse astrocytomas
+from 2 to 4, without a 1).
+Not Otherwise Specified and Not Elsewhere Classified. Not
+otherwise specified (NOS) is used when molecular information is
+not available/not performed/not successful. Not elsewhere classi-
+fied (NEC) is used when necessary diagnostic testing was
+Received July 19, 2021; accepted after revision November 8.
+From the Department of Radiology and Imaging Sciences (A.G.O., K.L.S.), University of
+Utah School of Medicine, Salt Lake City, Utah; Department of Pathology (D.N.L.),
+Massachusetts General Hospital, Harvard Medical School, Boston, Massachusetts;
+Department of Radiology (T.Y.P.), Boston Children’s Hospital, Harvard Medical School,
+Boston, Massachusetts; and Intermountain Pediatric Imaging (L.L.L.), Primary Children's
+Hospital, University of Utah School of Medicine, Salt Lake City, Utah.
+Please address correspondence to Karen L. Salzman, MD, Professor of Radiology
+and Imaging Sciences, Leslie W. David Endowed Chair in Neuroradiology,
+University of Utah School of Medicine, 30 N 1900 E SOM 1A71, Salt Lake City, UT
+84132; e-mail: karen.salzman@hsc.utah.edu; @TYPoussaintMD
+Indicates open access to non-subscribers at www.ajnr.org
+Indicates article with online supplemental data.
+http://dx.doi.org/10.3174/ajnr.A7462
+928 Osborn Jul 2022 www.ajnr.org
+<<<PAGE 2>>>
+successfully performed but the results do not readily permit a
+WHO diagnosis (eg, entities that are not yet recognized as part of
+the WHO Classification).3 NOS and NEC can be used for any tu-
+mor type.
+“Layered” Reports and Integrated Diagnosis. A matrix approach
+to an integrated pathologic diagnosis is used throughout the 5th
+edition (Table). Features such as location (eg, cerebrum or cere-
+bellum), histopathology, and molecular information (when avail-
+able) are combined into the top layer (in reality the “bottom
+line”) to create an integrated diagnosis. Tumor grade reflects a
+combination of histologic features and genetically defined muta-
+tion status. If molecular information is unavailable, tumor entities
+are generally designated by NOS.
+General Taxonomy
+The WHO 5th edition organizes CNS neoplasms into several
+major groups: gliomas, glioneuronal, and neuronal tumors; cho-
+roid plexus tumors; embryonal tumors; pineal tumors; cranial and
+paraspinal nerve tumors; meningioma; mesenchymal, nonmenin-
+gothelial tumors; melanocytic tumors; hematolymphoid tumors;
+germ cell tumors; tumors of the sellar region; and metastases to the
+CNS. In this overview, we will focus on the tumor groups with spe-
+cific changes such as newly recognized tumor entities, revised no-
+menclature, and restructured tumor groupings.
+Gliomas, Glioneuronal, and Neuronal Tumors
+Gliomas, glioneuronal, and neuronal tumors, along with the
+embryonal tumors, have undergone the most important changes
+since the 2016 4th edition. There are now 14 newly recognized
+(“new”) gliomas and glioneuronal tumors in the 5th edition of the
+blue book. In addition, for the first time, the WHO classification
+divides diffuse gliomas into adult-type and pediatric-type neoplasms.
+Gliomas
+Neuropathologic Essentials. Glioma characterization requires
+more than simply determining whether a tumor exhibits 1p/19q
+codeletion on fluorescence in situ hybridization (FISH) and is iso-
+citrate dehydrogenase (IDH) mutant or IDH-wildtype on immu-
+nohistochemistry, to implement the 2021 WHO classification fully.
+For example, IDH-wildtype diffuse astrocytic gliomas in patients
+55 years of age and younger should also be investigated for
+noncanonical (ie, non-R132H)IDH1 mutations and IDH2 muta-
+tions. In other molecular markers such as loss of ATRX expression
+or TERT promoter mutations, the presence ofTP53 or histone H3
+mutations,EGFR amplification, orCDKN2A/B alterations, and so
+forth need to be evaluated in specific diagnostic pathways.
+Some genetic changes have convenient immunohistochemis-
+try surrogate assays (eg, IDH1 R132H, ATRX, p53, BRAF V600E,
+H3K27M, H3 G34R/V), while others can be detected with FISH
+(eg, CDKN2A/B homozygous deletion, EGFR amplification, 1p/
+19q codeletion). Next-generation sequencing assays will detect
+many of these and other events such as mutations and fusions.
+Methylome profiling has also emerged as a powerful tool that can
+be used itself for classification and can also either directly or indi-
+rectly identify many of the above molecular alterations.
+Four general groups of diffuse gliomas are recognized in the
+2021 WHO classification: 1) adult-type diffuse gliomas, 2) pediat-
+ric-type diffuse low-grade gliomas, 3) pediatric-type diffuse high-
+grade gliomas, and 4) circumscribed astrocytic gliomas.
+Adult-type diffuse gliomas are astrocytoma, IDH-mutant; oli-
+godendroglioma, IDH-mutant and 1p/19q-codeleted; and glio-
+blastoma, IDH-wildtype. IDH-mutant diffuse astrocytomas are
+now graded 2 –4 within type; the terms IDH-mutant “anaplastic
+astrocytoma” and “glioblastoma” have been dropped. In addition,
+if an IDH-mutant diffuse astrocytoma exhibits CDKN2A/B
+homozygous deletion, it is designated as a CNS WHO grade 4
+neoplasm, even if histologic features of malignancy such as necro-
+sis and microvascular proliferation are absent.
+Imaging features suggestive of an IDH-mutant diffuse astrocy-
+toma grade 2 include a homogeneous T2-hyperintense circum-
+scribed supratentorial mass typically in the frontal or temporal
+lobes without calcification or enhancement. The T2-FLAIR mis-
+match sign, characterized by T2 homogeneity of the mass with rel-
+atively hypointense signal throughout most of the lesion on
+FLAIR compared with T2 sequences except for a peripheral rim of
+hyperintense signal, is highly predictive of IDH-mutant diffuse
+astrocytoma. The T2-FLAIR mismatch sign has high specificity
+but low sensitivity for IDH-mutant diffuse astrocytomas. 12,13
+Imaging features of IDH-mutant diffuse astrocytoma grade 3 may
+be indistinguishable from grade 2 IDH-mutant diffuse astrocyto-
+mas. However, grade 3 astrocytomas may have T2 heterogeneity
+and enhancement as well as elevated maximum relative CBV. The
+mean maximum relative CBV is significantly higher in WHO
+grade 3 astrocytomas than in WHO grade 2 astrocytomas. 14
+Imaging features typical of oligodendroglioma, IDH-mutant and
+1p/19q-codeleted, tumors include frontal lobe location, heteroge-
+neity, and calcification with variable enhancement (Fig 1).12
+T h ep r e s e n c eo fa n yo n eo ft h ef o l l o w i n g5c r i t e r i ai ss u f f i c i e n t
+to designate an IDH-wildtype diffuse astrocytic glioma as a glioblas-
+toma. IDH-wildtype is characterized by the following: microvascu-
+lar proliferation or necrosis orTERT promotor mutation orEGFR
+gene amplification or17/–10 chromosome copy number changes.
+Such tumors are no longer called “diffuse astrocytic glioma, IDH-
+wildtype with molecular features of glioblastoma multiforme. ”
+If an IDH-wildtype tumor exhibits none of these histologic or
+molecular features (eg, appears as a lower grade than a glio-
+blastoma, CNS WHO grade 4), it would be classified as diffuse
+astrocytoma, NEC ( Fig 1).
+Layered neuropathology diagnosis a
+Brain (right frontal)
+Integrated diagnosis: glioblastoma, IDH-wildtype b
+Histologic diagnosis: diffuse astrocytic tumor with mitotic ﬁgures
+WHO CNS grade: 4
+Molecular information:
+IDH: wildtype (DNA sequencing)
+ATRX: retained nuclear expression, consistent with wild-type
+(immunohistochemistry)
+p53: rare positive cells, consistent with wild-type
+(immunohistochemistry)
+EGFR: ampliﬁed (FISH)
+a Illustrative example of a layered neuropathology report beginning with site and
+identiﬁer and with integrated diagnosis as the top line.
+b Although this tumor lacks microvascular proliferation and necrosis, the presence
+of EGFR ampliﬁcation necessitates a diagnosis of glioblastoma in an IDH-wildtype
+diffuse astrocytic glioma.
+AJNR Am J Neuroradiol 43:928 –37 Jul 2022 www.ajnr.org 929
+<<<PAGE 3>>>
+Pediatric-type diffuse low-grade gliomas are diffuse astrocyto-
+mas, MYB or MYBL1-altered; angiocentric gliomas (Fig 2); poly-
+morphous low-grade neuroepithelial tumor of the young (a newly
+recognized entity exhibiting oligodendroglioma-like histology
+with variable morphology and MAPK-pathway alterations);15 and
+diffuse low-grade gliomas, MAPK pathway–altered. Angiocentric
+gliomas are T2-hyperintense masses typically in the temporal or
+frontal lobe cortex in young patients with seizures ( Fig 2 ).
+Polymorphous low-grade neuroepithelial tumors of the young are
+typically well-circumscribed T2-hyperintense lesions on MR
+imaging with central calcification and peripheral cystic compo-
+nents ( Fig 3 ). They are commonly supratentorial, most often
+within the temporal lobe. 15,16 Diffuse low-grade glioma, MAPK
+pathway–altered, is a group of neoplasms that are IDH- and H3-
+wildtype and include most tectal gliomas. Up-regulation of the
+RAS/MAPK pathway is almost universal in these lesions, with a
+spectrum of FGFR1 and BRAF mutations. Histologic features of
+malignancy and molecular alterations such as CDKN2A/B muta-
+tions are absent.17,18 The classic tectal gliomas are not considered a
+distinct WHO entity. Most fit histologi-
+cally and genetically into either pilocytic
+astrocytoma withBRAF alterations and
+NRAS mutations or diffuse low-grade
+glioma,MAPK pathway–altered.
+Pediatric-type diffuse high-grade
+gliomas are defined primarily by molec-
+ular features and include diffuse mid-
+line glioma, H3K27-altered (note that
+the term “mutant” has been changed)
+(Fig 4); diffuse hemispheric glioma,H3
+G34-mutant (an H3F3A-mutant, IDH-
+wildtype tumor that exhibits glioblas-
+toma-like histology, often with primi-
+tive embryonal regions) (Fig 5); diffuse
+pediatric-type high-grade glioma, H3-
+wildtype and IDH-wildtype (a group of
+tumors with different possible geno-
+types); and infant-type hemispheric gli-
+oma ( Fig 6 ).19,20 The classic diffuse
+intrinsic pontine gliomas seen on MR
+imaging as expansile T2-hyperintense
+lesions are most commonly diffuse
+midline gliomas, H3K27-altered patho-
+logically, similar to the 2016 WHO
+description. However, other gliomas
+may affect the pons.21 In addition to the
+more common pediatric brainstem gli-
+oma presentation, H3K27-altered high-
+grade gliomas occur in adults and have
+the same lethality as in their pediatric
+counterparts.18 Unilateral thalamic or
+bithalamic lesions are common in
+H3K27-altered high-grade gliomas as is
+aggressive local spread and early meta-
+static dissemination.
+Infant-type hemispheric gliomas
+are tumors of early childhood that exhibit high-grade astrocytic
+(often glioblastoma-like) histologic features with alterations in
+ALK/ROS1/NTRK/MET. A large, bulky nearly holohemispheric,
+heterogeneous-appearing tumor with intratumoral hemorrhage
+is typical.
+Circumscribed astrocytic gliomas include long-recognized neo-
+plasms (such as pilocytic and subependymal giant cell astrocyto-
+mas) and 2 new entities, high-grade astrocytomas with piloid
+features and astroblastoma,MN1-altered. While not designated as
+separate entities, the molecular characterization of low-grade glio-
+mas has had a profound effect on their treatment. For instance, the
+identification of BRAF V600E mutations allows targeted disrup-
+tion by using BRAF inhibitors, with favorable clinical results.22
+The diagnosis of high-grade astrocytoma with piloid features
+recognizes unusual cases in which a relatively circumscribed tu-
+mor with distinct piloid cytology occurs in the setting of a more
+malignant astrocytoma (WHO grades 3 or 4). 23 These tumors
+usually occur in adults, exhibit CDKN2A/B deletions, and have a
+distinct DNA methylation profile that differs from the typical
+childhood pilocytic astrocytomas. Most of these tumors occur in
+FIG 1. Adult-type diffuse gliomas. Series of 3 cases illustrates the importance of complete IDH
+mutation status determination and the investigation of other molecular markers in evaluation of
+adult-type diffuse astrocytomas. Axial FLAIR (A) and postcontrast T1WI ( B)i na5 4 - y e a r - o l dm a n
+with a ﬁrst-time seizure shows a well-delineated left frontal lobe mass with a hyperintense rim sur-
+rounding a mixed signal mass. No enhancement is present. Pathology disclosed diffuse astrocy-
+toma without necrosis or microvascular proliferation. Immunohistochemistry demonstrated that
+the tumor was IDH-mutant. Next generation sequencing disclosed CDKN2A/B homozygous loss,
+so the tumor was upgraded to WHO CNS grade 4. Axial FLAIR ( C) and postcontrast T1WI (D)i na
+44-year-old woman with a ﬁrst-time seizure demonstrate a left frontal mass that was completely
+resected. Pathologyﬁndings were consistent with WHO CNS grade 3. Initial immunohistochemis-
+try was negative for IDH1 mutation, but further investigation disclosed the presence of an IDH2
+mutation. Final pathologic diagnosis is diffuse astrocytoma, IDH-mutant, grade 3. The patient is
+alive without evidence of disease 4 years after the initial diagnosis. Axial FLAIR (E) and postcontrast
+T1WI (F) in a 24-year-old woman with aﬁrst-time seizure show a well-delineated nonenhancing left
+frontal lobe mass that was surgically resected. Histologically, the tumor was WHO CNS grade 2
+but IDH-wildtype on immunohistochemistry. No further investigation was conducted. One year
+later, the tumor recurred and re-resection demonstrated EGFR ampliﬁcation and was, therefore,
+upgraded to glioblastoma (WHO CNS grade 4). The patient died of disseminated disease
+18 months after the initial diagnosis.
+930 Osborn Jul 2022 www.ajnr.org
+<<<PAGE 4>>>
+the posterior fossa (PF), are T2-hyperintense, and show heteroge-
+neous enhancement.23 The relationship with so-called“anaplastic
+pilocytic astrocytomas” and pre-existing pilocytic astrocytomas is
+currently undetermined.
+Astroblastoma, MN1-altered, is newly classified as a circum-
+scribed astrocytic glioma (in 2016 it was categorized with “other
+gliomas”). MN-1 alterations are present in 70%.24 If MN-1 altera-
+tion is absent or not determined, the tumor is designated NEC or
+NOS, respectively. Most astroblastomas are located superficially
+in a cerebral hemisphere and are relatively well-circumscribed
+tumors that can be multicystic or “bubbly” in appearance. Edema
+is minimal or absent ( Fig 7).8,25,26 No formal grade for astroblas-
+toma is assigned in the 5th edition.
+Miscellaneous 5th Edition Glioma Items. In 2021, pilomyxoid
+astrocytoma continues to be considered a variant of pilocytic
+astrocytoma, not a distinct entity. The location modifier (third
+ventricle) has been dropped from choroid glioma. Like medullo-
+blastoma, it only occurs in 1 location; therefore, a location modi-
+fier is not necessary.
+Glioneuronal and Neuronal Tumors
+Ganglioglioma, desmoplastic infantile ganglioglioma/astrocy-
+toma, dysembryoplastic neuroepithelial tumor, and other mixed
+glioneuronal tumors such as rosette-forming glioneuronal tumor
+are unchanged. Newly clarified and added tumor entities include
+diffuse glioneuronal tumor with oligodendroglioma-like features
+and nuclear clusters (DGONC), myxoid glioneuronal tumor
+(MGNT), and multinodular and vacuolating neuronal tumor
+(MVNT).
+DGONC is included in the 5th edition as a provisional entity,
+defined primarily by a DNA methylation profile. As the name
+implies, histology is oligodendroglioma-like with large cells that
+have clusters of nuclei. DGONCs are primarily pediatric tumors but
+can occur at all ages.27
+MGNT is a CNS WHO grade 1 neoplasm that is stereotypi-
+cally located in the septum pellucidum, though it can also occur
+in the corpus callosum and periventricular white matter.
+Oligodendrocyte-like tumor cells are embedded in a prominent
+myxoid stroma. Specific mutations in PDGFRA are defini-
+tional.28,29 In addition to location, suggestive imaging findings
+include T2 hyperintensity, peripheral FLAIR hyperintensity,
+and lack of enhancement ( Fig 8 ). MGNTs are considered CNS
+WHO grade 1 neoplasms, but many cases exhibit ventricular
+dissemination or local recurrence/progression.8,29
+MVNT was considered a pattern of ganglion cell tumors in
+the 2016 WHO. Whether MVNT represented a neoplastic or
+malformative process was then unknown. Now MVNTs are rec-
+ognized as clonal neoplasms of the MAPK pathway with muta-
+tions in MAPK2K1 and BRAF (excluding V600E) as well as
+FGFR2 fusions. MVNTs are nonprogressive CNS WHO grade 1
+lesions. MR imaging features are virtually pathognomonic with
+clusters of T2-FLAIR hyperintense nodules (little bubbles) along
+the undersurface of the cerebral cortex and subcortical white mat-
+ter.30,31 MVNT-like lesions have also been reported in the poste-
+rior fossa.32
+Ependymal Tumors
+Ependymomas (EPNs) are the last of the glioma/glioneuronal/
+neuronal tumor groupings. The 2016 WHO divided ependymal
+tumors into 4 subgroups: subependymoma (CNS WHO grade I),
+myxopapillary ependymoma (CNS WHO grade I), ependymoma
+(CNS WHO grade II), and anaplastic ependymoma (CNS WHO
+grade III).
+In a major departure since the 2016 WHO, ependymomas are
+now uniquely grouped by location. 8,9 The WHO recognized 3
+distinct anatomic sites: supratentorial (ST), PF, and spinal cord
+(SC) EPNs. Within each specific anatomic site, molecularly
+defined subgroups are defined by gene and DNA methylation
+profiling. Each differs in location, age, prognosis, and clinico-
+pathologic characteristics.9
+ST-EPN. ZFTA fusion–positive ependymomas (formerly RELA-
+fusion ependymoma) are extraventricular hemispheric tumors
+that exhibit rearrangement of partners with the ZFTA (formerly
+C11orf95) genes ( Fig 9 ). These tumors are the largest group of
+currently defined ST-EPNs. They occur in both children and
+adults and are designated CNS WHO grade 2 or 3 neoplasms.
+They appear as relatively well-defined mixed cystic-solid masses
+on imaging studies. YAP1-fusion ST-EPNs are found mostly in
+children younger than 3 years of age and have a better prognosis
+than ZFTA ependymomas.33 Tumors that do not have the ZFTA-
+or YAP1-fusion events are termed ST-EPN are described by their
+histologic features.
+FIG 2. Pediatric-type diffuse low-grade glioma. Axial T2 (A)M Ri m a g e
+in a 7-year-old boy with a diffuse astrocytoma, MYB-altered, shows a
+hyperintense mass in the pons with no signiﬁcant surrounding edema.
+There was no enhancement and no diffusion restriction of the mass
+(not shown). Axial FLAIR (B), postcontrast T1 (C), and arterial spin-label-
+ing (ASL) ( D) in a 1-year-old child with an angiocentric glioma show a
+FLAIR hyperintense mass involving the cortex and subcortical white
+matter of the left frontal lobe. There is no enhancement ( C)a n d
+decreased perfusion (D) on ASL imaging.
+AJNR Am J Neuroradiol 43:928 –37 Jul 2022 www.ajnr.org 931
+<<<PAGE 5>>>
+PF-EPNs can now be divided molecularly into 2 subgroups:
+PF-EPN A and PF-EPN-B. 34 PF-A ependymomas occur mainly
+in infants, exhibit loss of H3K27me3 expression on immunohis-
+tochemistry, exhibit EZHIP overexpression, and have signifi-
+cantly worse outcome than PF-EPN-B tumors. PF-EPN-B
+tumors are more common in older children and adults. Posterior
+fossa ependymomas are characterized on MR imaging as a lobu-
+lated, heterogeneous mass in the body or inferior fourth ventricle,
+which often extends through the foramen of Magendie into the
+cisterna magna or through the foramina of Luschka into the cere-
+bellopontine angle cisterns. Calcification and cystic changes are
+often seen. Both the histology and imaging features of the 2 pos-
+terior fossa ependymoma subgroups are similar, but PF-EPN-A
+tumors are more likely to have a lateral location within the poste-
+rior fossa and show cerebellar invasion. 9,35 Tumors that cannot
+be evaluated further are termed posterior fossa ependymomas
+and are described by their histologic features.
+Spinal Ependymomas. The 2021 WHO recognizes a new type of
+spinal cord ependymoma with MYCN–amplification. MYCN-
+amplified ependymoma is mostly found in adults and exhibits
+anaplastic histology. These tumors are typically located in the cer-
+vical or thoracic spinal cord and extend over many spinal seg-
+ments. These spinal cord tumors are heterogeneously T2-
+hyperintense and enhancing and are typically extramedullary or
+have an exophytic portion if intramedullary and are characterized
+by leptomeningeal disease. Early dissemination and poor progno-
+sis are typical.9,36 Of note, myxopapillary ependymomas are now
+designated CNS WHO grade 2 neoplasms because their biologic
+behavior is more consistent with this designation.9
+Choroid Plexus Tumors
+The classification of choroid plexus tumors remains unchanged
+in 2021, though these are now listed separately from the glial and
+glioneuronal neoplasms.
+Embryonal Tumors
+The 2021 WHO classifies CNS embryonal tumors into 2 groups:
+medulloblastoma and other CNS embryonal tumors (the term
+“primitive neuroectodermal tumor ” has been abandoned since
+2016).
+Medulloblastoma
+As in 2016, medulloblastomas (MBs) can be either molecularly or
+histologically defined. The molecularly-defined MB subgroups
+are defined by DNA methylation or transcriptome profiling and
+remain unchanged: medulloblastoma, WNT-activated; medullo-
+blastoma, SHH-activated and TP53 wild-type; medulloblastoma,
+FIG 3. Two patients with the WHO 2021 new-entity polymorphous low-grade neuroepithelial tumor of the young (PLNTY). Axial FLAIR (A)a n d
+postcontrast T1-weighted (B) MR images in a 19-year-old man with refractory epilepsy show a hyperintense, nonenhancing mass in the cortex
+and subcortical white matter of the left temporal lobe. Axial FLAIR ( C) and susceptibility-weighted (D) MR images and a noncontrast CT image
+(E) in a 19-year-old woman with progressive seizure show a FLAIR-hyperintense, SWI-hypointense mass with characteristic calciﬁcation seen on
+CT in the right medial temporal lobe (Case courtesy of M. Castillo, MD).
+932 Osborn Jul 2022 www.ajnr.org
+<<<PAGE 6>>>
+SHH-activated and TP53-mutant; and medulloblastoma, non-
+WNT/non-SHH.11,37-39
+Medulloblastoma, WNT-activated, represents approximately
+10% of MBs. There are 2 age-determined subtypes: children and
+adults. WNT MBs can be found in all posterior fossa locations and
+are thought to arise from the lower rhombic lip. Imaging studies
+suggest that the cerebellar peduncle
+and cerebellopontine angle are the
+most characteristic but not the only
+location. WNT-activated MBs have the
+best prognosis of all 4 groups.
+Metastases are rare at diagnosis, and
+the 5-year survival rate is 95%.11,37,38
+Medulloblastoma, SHH-activated/
+TP53 wild-type, represents approxi-
+mately 30% of MBs overall but accounts
+for nearly two-thirds of MBs occurring
+between 3 –1 6 y e a r so fa g e .T h i sM B
+subgroup has the most striking biologic,
+pathologic, and clinical heterogeneity of
+all 4 subgroups. SHH-activated MBs
+arise from granule neuron progenitor
+cells in the upper rhombic lip, so a cere-
+bellar hemispheric location is typical.
+These MBs have 4 provisional molecular subtypes as defined by
+DNA methylation or transcriptome profiling: SHH-1 and SHH-2
+are the most common subgroups to exhibit desmoplastic or medul-
+loblastoma with extensive nodularity histology. Desmoplastic MBs
+are more common in adults and have a predilection for the lateral
+cerebellar hemisphere.37 SHH-3 and SHH-4 most commonly
+FIG 4. Pediatric-type diffuse high-grade gliomas. Diffuse midline glioma, H3K27-altered in an 8-year-old girl with cranial neuropathies. Axial T2
+(A) and FLAIR (B) MR images show an expansile, hyperintense pontine mass. Axial postcontrast T1 MR image ( C)s h o w sh e t e r o g e n e o u se n h a n c e -
+ment within the mass. Arterial spin-labeling (ASL) perfusion (D) shows increased perfusion. E, Axial FLAIR MR image shows a bithalamic hyperin-
+tense mass. Postcontrast T1WI showed no signiﬁcant enhancement, and ASL perfusion showed increased perfusion within the bilateral thalami
+(not shown). These WHO grade 4 tumors have a poor prognosis.
+FIG 5. Diffuse hemispheric glioma, H3 G34-mutant and IDH-wildtype tumor in an 8-year-old boy.
+A, Axial FLAIR shows a large, very heterogeneous right temporal lobe mass with minimal sur-
+rounding edema. B, An ADC map in the same case shows restricted diffusion consistent with a
+high-cellularity tumor.C, Arterial spin-labeling perfusion shows decreased perfusion in the tumor.
+In pediatric tumors, perfusion is often less helpful compared with diffusion-weighted imaging in
+discriminating tumor grade. Histology demonstrated necrosis, hemorrhage, and neovascularity in
+a glioblastoma-like pattern, consistent with grade 4 tumor.
+AJNR Am J Neuroradiol 43:928 –37 Jul 2022 www.ajnr.org 933
+<<<PAGE 7>>>
+exhibit classic or large-cell anaplastic histology and can be found in
+all locations.39,40
+Medulloblastoma, SHH-activated/TP53-mutant, is the rarest
+of the MB subtypes and has the worst overall prognosis.11,40
+Medulloblastoma, non-WNT/non-SHH, is the most common
+MB subtype, representing 50% –60% of all MBs. This subtype
+encompasses the former group 3 (20%) and group 4 (40% –50%)
+MBs. This subtype has 8 molecular subgroups (Gp3/4–1t oG p 3 / 4–
+8) as determined by methylation profiling. Non-SHH,n o n -WNT
+MBs can be found in all locations and often exhibit minimal or no
+enhancement.11
+Other CNS Embryonal Tumors
+This group of “other” embryonal tumors includes atypical tera-
+toid/rhabdoid tumor and the addition of several “new” tumor
+types: a provisional type called cribriform neuroepithelial tumor
+and CNS tumor with BCOR internal tandem duplication. One
+embryonal tumor with a newly identified genotype is CNS neuro-
+blastoma, FOXR2-activated. This group also includes embryonal
+tumor with multilayered rosettes (ETMR).
+Cribriform Neuroepithelial Tumor. Cribriform neuroepithelial
+tumor (provisional diagnosis) is a nonrhabdoid neuroectodermal
+tumor characterized molecularly by loss
+of nuclear SMARCB1/INI1 expression
+and histologically by cribriform strands/
+ribbons. Cribriform neuroepithelial
+tumors occur near the ventricles in
+young children and have a better prog-
+nosis than atypical teratoid/rhabdoid
+tumors.40
+CNS Tumor with BCOR Internal
+Tandem Duplication. CNS tumors
+with BCOR internal tandem duplica-
+tion are mostly hemispheric malignant
+tumors of children and adolescents
+that are characterized by internal tan-
+dem duplication in the BCOR gene,
+similar to other systemic tumors.41
+ETMR was included in 2016 specifi-
+cally as chromosome 19 microRNA
+cluster–altered. An additional subtype,
+DICER1-mutated ETMR, has been recently described. ETMRs sub-
+sume many prior entities such as embryonal tumor with abundant
+neuropil and true rosettes, medulloepithelioma, ependymoblastoma,
+and many tumors formerly known as CNS primitive neuroectoder-
+mal tumors. ETMRs are tumors of infants and children younger
+than 4 years of age. They are seen on imaging studies as large,
+cellular, relatively well-demarcated-but-heterogeneous-appearing
+masses.42 While they do occur in the posterior fossa, most are supra-
+tentorial hemispheric lesions (70% of cases). Necrosis and intratu-
+moral hemorrhage are common. Solid components of the tumors
+typically exhibit restricted diffusion. Enhancement varies from
+patchy, sparse to mostly absent (Fig 10).42
+CNS Neuroblastoma, FOXR2-Activated. CNS neuroblastoma is
+a newly recognized embryonal tumor that has a characteristic his-
+tology and FOXR2 gene alterations.43 These primary CNS neuro-
+blastomas have a peak at 5 years of age and are characterized by
+neuronal differentiation, high vascularity, necrosis, and endothe-
+lial proliferation. Imaging shows a large, heterogeneous supraten-
+torial mass with prominent cysts, necrosis, little surrounding
+edema, and variable enhancement.
+Keep in mind that the imaging differential diagnosis of a large,
+bulky, heterogeneous hemispheric mass in an infant or young
+child includes ETMR, infant-type hemispheric glioma, ZFTA ep-
+endymoma, CNS neuroblastoma, FOXR2-activated and CNS
+embryonal tumor, NOS or NEC. The term primitive neuroecto-
+dermal tumor has been abandoned since 2016.
+Pineal Tumors
+With 1 exception, pineal tumors remain unchanged since 2016. A
+newly codified tumor, desmoplastic myxoid tumor of the pineal
+region, SMARCB1-mutant, is now recognized. This rare tumor of
+the pineal region (not specifically the pineal gland) has both des-
+moplastic and myxoid changes but no histopathologic signs of
+malignancy.44 Only a limited number of cases have been reported
+with an age range of 15–61 years (median, 40 years).11
+FIG 6. Infant-type hemispheric glioma, NOS. A male neonate child with macrocephaly and bulg-
+ing fontanelles had a large, heterogeneous-appearing mass on an emergent CT scan (not shown).
+Axial T2-weighted (A) and postcontrast T1-weighted ( B) MR images show a very heterogeneous
+mass with enhancement involving almost the entirety of the left cerebral hemisphere.
+FIG 7. Axial T2WI in a 19-month-old child with astroblastoma, MN1-
+altered. A, Axial T2WI shows a bubbly-appearing mixed-signal hemi-
+spheric mass with little surrounding edema. B, Postcontrast T1WI
+shows that the mass enhances strongly but heterogeneously.
+934 Osborn Jul 2022 www.ajnr.org
+<<<PAGE 8>>>
+Cranial and Paraspinal Nerve Tumors
+The term malignant melanotic nerve sheath tumor, previously
+called melanotic schwannoma, has been changed, in part, because
+it behaves more aggressively than nonmelanotic schwannomas and
+also to conform with soft-tissue nomenclature.
+Meningiomas
+In terms of the overall classification, the meningioma tumor group
+remains unchanged. However, there are a number of molecular
+alterations that are now recognized as diagnostically and prognosti-
+cally useful.
+Mesenchymal, Nonmeningothelial Tumors
+Mesenchymal, nonmeningothelial tumors are divided into 2 groups:
+soft-tissue tumors and chondro-osseous tumors. The only major
+changes in 2021 are with soft-tissue tumors.
+Soft-Tissue Tumors
+Soft-tissue tumors are subcategorized
+into fibroblastic and myofibroblastic
+tumors, vascular tumors, skeletal mus-
+cle tumors, and tumors of uncertain
+differentiation. The term hemangio-
+pericytoma is now considered obsolete,
+and the preferred term “solitary fi-
+brous tumor” is used to correspond to
+extracranial solitary, fibrous tumors.
+Solitary, fibrous tumors are the most
+common nonmeningothelial mesen-
+chymal neoplasm and share the com-
+mon molecular feature of NAB2-
+STAT6 gene fusions. Tumor grades
+vary from WHO 1 –3 (WHO grade III
+solitary fibrous tumors were previously
+referred to as “anaplastic hemangio-
+pericytomas”). Imaging features often
+resemble those of meningiomas.
+There are 3 newly recognized in-
+tracranial soft-tissue tumors: intracra-
+nial mesenchymal tumor, FET-creB
+fusion-positive; CIC-rearranged sar-
+coma; and primary intracranial sar-
+coma, DICER1-mutant.11,45
+Intracranial mesenchymal tumor,
+FET-creB fusion-positive, often features
+specific EWSR1-creB1 fusions. These
+tumors can be extra-axial or intraven-
+tricular. The cerebral convexities are the
+most common location. They are typi-
+cally T2-FLAIR hyperintense, exhibit
+strong enhancement, and often have a
+dural “tail.” The major differential diag-
+nosis is atypical or anaplastic
+meningioma.11,45
+CIC-rearranged sarcoma corre-
+sponds to similar soft-tissue tumors.
+Multiple CIC-fusion partners have
+been identified. Round-cell sarcomas
+with myxoid features are typical. These tumors can occur at any
+age but are most common in adolescents and young adults. They
+are highly aggressive and are designated as WHO CNS grade 4
+lesions.11,45
+Primary intracranial sarcoma,DICER1-mutant, is a highly-ma-
+l i g n a n tC N Ss a r c o m at h a ti sp a r to ft h ee x p a n d i n gs p e c t r u mo f
+DICER1and type 1 neurofibromatosis syndromes. This intracranial
+sarcoma primarily occurs in children and young adults, exhibiting
+malignant spindle cell morphology often with focal rhabdomyo-
+blastic differentiation.11,45
+Hematolymphoid Tumors
+Other than grouping lymphomas and histiocytic tumors together
+as hematolymphoid tumors, no significant changes occurred in
+the 2021 WHO.
+FIG 8. Two cases of MGNT are illustrated. A, Axial T2WI in a 14-year-old boy shows an extremely
+hyperintense, slightly bubbly mass in the left juxtaventricular white matter.B, Axial FLAIR shows a
+hyperintense rim surrounding a largely isointense center of the mass. Smaller-but-similar-appear-
+ing lesions are adjacent to the mass. The mass did not enhance following contrast administration.
+C, Sagittal T1WI in a 39-year-old man shows a well-demarcated mass in the corpus callosum ros-
+trum/septum pellucidum. D, The mass is extremely hyperintense on T2WI. E,F L A I Rs h o w st h a t
+the mass has a hyperintense rim with an isointense center. The mass is thought to represent an
+MGNT because of its classic location and signal characteristics but is not biopsy-proven.
+FIG 9. ZFTA fusion–positive ependymoma in an 11-year-old girl. A, Axial T2WI shows a large,
+bulky, heterogeneous left frontal mass. B, Susceptibility-weighted scan shows intratumoral hem-
+orrhage. C, Strong-but-very heterogeneous enhancement is seen on postcontrast T1WI.
+AJNR Am J Neuroradiol 43:928 –37 Jul 2022 www.ajnr.org 935
+<<<PAGE 9>>>
+Germ Cell Tumors
+No significant 2021 changes were made in germ cell neoplasms.
+Tumors of the Sellar Region
+Pituitary adenomas are now designated as pituitary adenoma/pi-
+tuitary neuroendocrine tumors to correspond to systemic neuro-
+endocrine tumors. Pituitary neuroendocrine tumors are now also
+classified according to adenohypophyseal cell lineages, rather
+than just by the hormone produced. Pituicytoma, granular cell
+tumor of the sellar region and spindle cell oncocytoma remain
+unchanged from WHO 2016, and though they are classified as
+separate tumor types, they are considered a related group of tu-
+mor types with possibly morphologic variations of the same
+tumor.11,46
+One new tumor, pituitary blastoma, has been added to the
+2021 WHO Classification of sellar region tumors. Pituitary blas-
+tomas are rare embryonal sellar neoplasms of infants (median
+age, 8 months) that are associated with somatic or germline
+DICER1 mutations. Pituitary blastomas are hypophyseal tumors
+that resemble a 10- to 12-week embryonic-stage pituitary gland.
+Primitive blastemal cells similar to those in pleuropulmonary
+blastomas, neuroendocrine cells, and Rathke-type epithelium in
+rosettes/glandular structures are characteristic. Pituitary blasto-
+mas are designated WHO CNS grade 4 neoplasms.11,45
+Summary
+The 2021 5th edition WHO Classification of CNS neoplasms (the
+series popularly known as the Blue Books) builds on the trend of
+molecular tumor classification first introduced in the 2016 (4-
+plus) edition. Gliomas are divided into adult-type diffuse gliomas,
+pediatric-type diffuse low-grade gliomas, pediatric-type diffuse
+high-grade gliomas, and circumscribed astrocytic gliomas. WHO
+grades are now expressed in Arabic
+numbers instead of Roman numerals.
+The 5th edition introduces 14 new
+gliomas and glioneuronal tumors and
+8 other new tumors into the neuropa-
+thologic lexicon.36 The critical impor-
+tance of identifying mutations other
+than the canonical IDH1 R132H
+mutation in diffuse gliomas, especially
+in patients younger than 55 years of
+age, is emphasized. Neuroradiologists
+must familiarize themselves with the
+updated WHO Classification of CNS
+neoplasms to function appropriately
+as part of the modern neuro-oncology
+clinical team.
+Disclosure forms provided by the authors are
+available with the full text and PDF of this
+article at www.ajnr.org.
+REFERENCES
+1. Louis DN, Aldape K, Brat DJ, et al.
+Announcing cIMPACT-NOW: the
+Consortium to Inform Molecular
+and Practical Approaches to CNS
+Tumor Taxonomy. Acta Neuropathol 2017;133:1–3 CrossRef
+Medline
+2. Louis DN, Aldape K, Brat DJ, et al.cIMPACT-NOW (the Consortium
+to Inform Molecular and Practical Approaches to CNS Tumor
+Taxonomy): a new initiative in advancing nervous system tumor
+classification.Brain Pathol2017;27:851–52 CrossRef Medline
+3. Louis DN, Wesseling P, Paulus W, et al. cIMPACT-NOW update 1:
+not otherwise specified (NOS) and not elsewhere classified (NEC).
+Acta Neuropathol 2018;135:481–84 CrossRef Medline
+4. Louis DN, Giannini C, Capper D, et al. cIMPACT-NOW update 2:
+diagnostic clarifications for diffuse midline glioma, H3K27M-mu-
+tant and diffuse astrocytoma/anaplastic astrocytoma, IDH-mu-
+tant. Acta Neuropathol 2018;135:639–42 CrossRef Medline
+5. Brat DJ, Aldape K, Colman H, et al. cIMPACT-NOW update 3: rec-
+ommended diagnostic criteria for “diffuse astrocytic glioma, IDH-
+wildtype, with molecular features of glioblastoma, WHO grade
+IV.” Acta Neuropathol 2018;136:805–10 CrossRef Medline
+6. Ellison DW, Hawkins C, Jones DTW, et al. cIMPACT-NOW update
+4: diffuse gliomas characterized by MYB, MYBL1, or FGFR1 alter-
+ations or BRAF V600E mutation. Acta Neuropathol 2019;137:683–
+87 CrossRef Medline
+7. Brat DJ, Aldape K, Colman H, et al. cIMPACT-NOW update 5: rec-
+ommended grading criteria and terminologies for IDH-mutant
+astrocytomas.Acta Neuropathol 2020;139:603–08 CrossRef Medline
+8. Louis DN, Wesseling P, Aldape K, et al. cIMPACT-NOW update 6:
+new entity and diagnostic principle recommendations of the
+cIMPACT-UTRECHT meeting on future CNS tumor classification
+and grading. Brain Pathol 2020;30:844–56 CrossRef Medline
+9. Ellison DW, Aldape KD, Capper D, et al. cIMPACT-NOW update 7:
+advancing the molecular classification of ependymal tumors.Brain
+Pathol 2020;30:863–66 CrossRef Medline
+10. Louis DN, Ellison DW, Brat DJ, et al. cIMPACT-NOW: a practical
+summary of diagnostic points from Round 1 updates. Brain Pathol
+2019;29:469–72 CrossRef Medline
+11. WHO Classification of Tumours Editorial Board. World Health
+Organization Classification of Tumours of the Central Nervous
+System. 5th ed: Lyon: International Agency for Research on Cancer;
+2021
+FIG 10. Embryonal tumor with multilayered rosettes in a 1-year-old girl. A,A na x i a lT 2 - w e i g h t e d
+scan shows a large, left parieto-occipital mass with little surrounding edema.B, The mass exhibits
+hemorrhage on susceptibility-weighted imaging and no enhancement following contrast adminis-
+tration (C). D, Strikingly restricted diffusion is seen on the ADC map.E, Arterial spin-labeling perfu-
+sion shows decreased perfusion in the tumor.
+936 Osborn Jul 2022 www.ajnr.org
+<<<PAGE 10>>>
+12. Batchala PP, Muttikkal TJ, Donahue JH, et al. Neuroimaging-based
+classification algorithm for predicting 1p/19q-codeletion status in
+IDH-mutant lower grade gliomas. AJNR Am J Neuroradiol
+2019;40:426–42 CrossRef Medline
+13. Patel SH, Poisson LM, Brat DJ, et al. T2-FLAIR mismatch, an imag-
+ing biomarker for IDH and 1p/19q status in lower-grade gliomas:
+a TCGA/TCIA project. Clin Cancer Res 2017;23:6078–85 CrossRef
+Medline
+14. Doig D, Kachramanoglou C, Dumba M, et al. Characterisation of
+isocitrate dehydrogenase gene mutant WHO grade 2 and 3 glio-
+mas: MRI predictors of 1p/19q co-deletion and tumour grade.Clin
+Radiol 2021;76:785 CrossRef Medline
+15. Chen Y, Tian T, Guo X, et al. Polymorphous low-grade neuroepi-
+thelial tumor of the young: case report and review focus on the ra-
+diological features and genetic alterations.BMC Neurol 2020;20:123
+CrossRef Medline
+16. Benson JC, Summerfield D, Carr C, et al. Polymorphous low-grade
+neuroepithelial tumor of the young as a partially calcified intra-
+axial mass in an adult. AJNR Am J Neuroradiol 2020;41:573–78
+CrossRef Medline
+17. Ryall S, Zapotocky M, Fukuoka K, et al. Integrated molecular and
+clinical analysis of 1,000 pediatric low-grade gliomas. Cancer Cell
+2020;37:569–83 CrossRef Medline
+18. Ross JL, Velazquez Vega J, Plant A, et al. Tumor immune landscape
+of paediatric high-grade gliomas. Brain 2021;144:2594–2609
+CrossRef Medline
+19. Roux A, Pallud J, Saffroy R, et al. High-grade gliomas in adolescents
+and young adults highlight histomolecular differences from their
+adult and pediatric counterparts. Neuro Oncol 2020;22:1190–1202
+CrossRef Medline
+20. Yekula A, Gupta M, Coley N, et al. Adult H3K27M-mutant diffuse
+midline glioma with gliomatosis cerebri growth pattern: case
+report and review of the literature. Int J Surg Case Rep 2020;68:124–
+28 CrossRef Medline
+21. Aboian MS, Solomon DA, Felton E, et al. Imaging characteristics of
+pediatric diffuse midline gliomas with histone H3 K27M mutation.
+AJNR Am J Neuroradiol 2017;38:795–800 CrossRef Medline
+22. Muñoz Pérez JP, Muchart J, Santa-María López V, et al. Targeted
+therapy for pediatric low-grade glioma. Childs Nerv Syst
+2021;37:2511–20 CrossRef Medline
+23. Bender K, Perez E, Chirica M, et al. High-grade astrocytoma with
+piloid features (HGAP): the Charite experience with a new central
+nervous system tumor entity. JN e u r o o n c o l2021;153:109–20
+CrossRef Medline
+24. Chen W, Soon YY, Pratiseyo PD, et al. Central nervous system neu-
+roepithelial tumors with MN1-alteration: an individual patient
+data meta-analysis of 73 cases. Brain Tumor Pathol 2020;37:145–53
+CrossRef Medline
+25. Hirose T, Nobusawa S, Sugiyama K, et al. Astroblastoma: a distinct
+tumor entity characterized by alterations of the X chromosome
+and MN1 rearrangement. Brain Pathol 2018;28:684–94 CrossRef
+Medline
+26. Mhatre R, Sugur HS, Nandeesh BN, et.al. MN1 rearrangement in
+astroblastoma: study of eight cases and review of literature. Brain
+Tumor Pathol 2019;36:112–20 CrossRef Medline
+27. Deng MY, Sill M, Sturm D, et al. Diffuse glioneuronal tumour with
+oligodendroglioma-like features and nuclear clusters (DGONC): a
+molecularly defined glioneuronal CNS tumour class displaying
+recurrent monosomy 14. Neuropathol Appl Neurobiol 2020;46:422–
+30 CrossRef Medline
+28. Lucas CH, Villanueva-Meyer JE, Whipple N, et al. Myxoid glio-
+neuronal tumor, PDGFRA p.K385-mutant: clinical, radiologic,
+and histopathologic features. Brain Pathol 2020;30:479–94 CrossRef
+Medline
+29. Chiang JC, Harreld JH, Tanaka R, et al. Septal dysembryoplastic
+neuroepithelial tumor: a comprehensive clinical, imaging, histopa-
+thologic, and molecular analysis. Neuro Oncol 2019;21:800–08
+CrossRef Medline
+30. Lecler A, Broquet V, Bailleux J, et al. Advanced multiparametric
+magnetic resonance imaging of multinodular and vacuolating neu-
+ronal tumor. Eur J Neurol 2020;27:1561–69 CrossRef Medline
+31. Nunes RH, Hsu CC, da Rocha AJ, et al. Multinodular and vacuolat-
+ing neuronal tumor of the cerebrum: a new“leave me alone” lesion
+with a characteristic imaging pattern. AJNR Am J Neuroradiol
+2017;38:1899–1904 CrossRef Medline
+3 2 .L e c l e rA ,B a i l l e u xJ ,C a r s i nB ,e ta l ;E N I G M AI n v e s t i g a t i o nG r o u p
+(EuropeaN Interdisciplinary Group for MVNT Analysis).Multinodular
+and vacuolating posterior fossa lesions of unknown significance.
+AJNR Am J Neuroradiol2019;40:1689–94 CrossRef Medline
+33. Kupp R, Ruff L, Terranova S, et al. ZFTA-translocations constitute
+ependymoma chromatin remodeling and transcription factors.
+Cancer Discov 2021;11:2216–29 CrossRef Medline
+34. Wang G, Jia Y, Ye Y, et al. Identification of key methylation differ-
+entially expressed genes in posterior fossa ependymoma based on
+epigenomic and transcriptome analysis. JT r a n s lM e d2021;19:174
+CrossRef Medline
+35. Witt H, Mack SC, Ryzhova M, et al. Delineation of two clinically
+and molecularly distinct subgroups of posterior fossa ependy-
+moma. Cancer Cell 2011;20:143–57 CrossRef Medline
+36. Raffeld M, Abdullaev Z, Pack SD, et al. High level MYCN amplifica-
+tion and distinct methylation signature define an aggressive sub-
+type of spinal cord ependymoma. Acta Neuropathol Commun
+2020;8:101 CrossRef Medline
+37. Reis J, Stahl R, Zimmermann H, et al. Advanced MRI findings in
+medulloblastomas: relationship to genetic subtypes, histopathol-
+ogy, and immunohistochemistry. J Neuroimaging 2021;31:306–16
+CrossRef Medline
+38. Coltin H, Sundaresan L, Smith KS, et al. Subgroup and subtype-spe-
+cific outcomes in adult medulloblastoma. Acta Neuropathol
+2021;142:859–71 CrossRef Medline
+39. Skowron P, Farooq H, Cavalli FM, et al. The transcriptional land-
+scape of SHH medulloblastoma. Nat Comm 2021;12:1749 CrossRef
+Medline
+40. Cai C. SWI/SNF deficient central nervous system neoplasms.
+Semin Diagn Pathol 2021;38:167–74 CrossRef Medline
+41. Tauziede-Espariat A, Pierron G, Seigfried A, et al. The EP300:BCOR
+fusion extends the genetic alteration spectrum defining the new
+tumoral entity of “CNS tumors with BCOR internal tandem dupli-
+cation.” Acta Neuropathol Commun2020;8:178 CrossRef Medline
+42. Shih RY, Koeller KK. Embryonal tumors of the central nervous sys-
+tem: from the radiologic pathology archives. Radiographics
+2018;38:525–41 CrossRef Medline
+43. Korshunov A, Okonechnikov K, Schmitt-Hoffner F, et al. Molecular
+analysis of pediatric CNS-PNET revealed nosologic heterogeneity
+and potent diagnostic markers for CNS neuroblastoma with
+FOXR2-activation. Acta Neuropathol Commun 2021;9:20 CrossRef
+Medline
+44. Thomas C, Wefers A, Bens S, et al. Desmoplastic myxoid tumor,
+SMARCB1-mutant: clinical, histopathological and molecular char-
+acterization of a pineal region tumor encountered in adolescents
+and adults. Acta Neuropathol 2020:277–86 CrossRef Medline
+45. Louis DN, Perry A, Wesseling P, et.al. The 2021 WHO
+Classification of Tumors of the Central Nervous System: a sum-
+mary. Neuro Oncol 2021;23:1231–51 CrossRef Medline
+46. Lopes MB. The 2017 World Health Organization Classification of
+Tumors of the Pituitary Gland: a summary. Acta Neuropathol
+2017;134:521–55 CrossRef Medline
+AJNR Am J Neuroradiol 43:928 –37 Jul 2022 www.ajnr.org 937

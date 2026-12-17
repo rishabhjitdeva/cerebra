@@ -1,0 +1,873 @@
+{
+  "summary": {
+    "case_id": "BraTS-SSA-00009-000",
+    "n_gt": 1,
+    "dice_whole_tumor": 0.7335,
+    "dice_tumor_core": 0.8511,
+    "dice_edema": 0.0,
+    "dice_enhancing": 0.8316,
+    "hd95_whole_tumor_mm": 64.39,
+    "pred_whole_tumor_ml": 36.23,
+    "seg_verdict": "PARTIALLY SUPPORTED",
+    "guideline_claims_verified": 4,
+    "guideline_claims_total": 7,
+    "uncovered_topics": 0,
+    "rule_flags": 5,
+    "integrity_ok": true,
+    "unmatched_numbers": 3,
+    "dx_wording_hits": 0,
+    "figures_retrieved": 6,
+    "conformance": "2/3 consistent",
+    "error": ""
+  },
+  "metrics": {
+    "per_class": {
+      "non_enhancing_core": {
+        "dice": 0.0,
+        "iou": 0.0,
+        "sensitivity": 0.0,
+        "precision": null,
+        "hd95_mm": null,
+        "pred_ml": 0.0,
+        "gt_ml": 0.828,
+        "volume_diff_pct": -100.0,
+        "note": ""
+      },
+      "edema": {
+        "dice": 0.0,
+        "iou": 0.0,
+        "sensitivity": null,
+        "precision": 0.0,
+        "hd95_mm": null,
+        "pred_ml": 8.066,
+        "gt_ml": 0.0,
+        "volume_diff_pct": null,
+        "note": ""
+      },
+      "enhancing_tumor": {
+        "dice": 0.8316,
+        "iou": 0.7117,
+        "sensitivity": 0.9849,
+        "precision": 0.7196,
+        "hd95_mm": 8.13,
+        "pred_ml": 28.167,
+        "gt_ml": 20.58,
+        "volume_diff_pct": 36.9,
+        "note": ""
+      }
+    },
+    "brats_regions": {
+      "whole_tumor": {
+        "dice": 0.7335,
+        "iou": 0.5792,
+        "sensitivity": 0.9875,
+        "precision": 0.5835,
+        "hd95_mm": 64.39,
+        "pred_ml": 36.233,
+        "gt_ml": 21.408,
+        "volume_diff_pct": 69.2,
+        "note": ""
+      },
+      "tumor_core": {
+        "dice": 0.8511,
+        "iou": 0.7408,
+        "sensitivity": 0.9855,
+        "precision": 0.749,
+        "hd95_mm": 4.33,
+        "pred_ml": 28.167,
+        "gt_ml": 21.408,
+        "volume_diff_pct": 31.6,
+        "note": ""
+      }
+    },
+    "code_verdicts": {
+      "non_enhancing_core": {
+        "verdict": "NOT SUPPORTED",
+        "reason": "present in ground truth but not predicted (missed)"
+      },
+      "edema": {
+        "verdict": "NOT SUPPORTED",
+        "reason": "predicted but absent in ground truth (false positive)"
+      },
+      "enhancing_tumor": {
+        "verdict": "SUPPORTED",
+        "reason": "Dice 0.8316 >= 0.8"
+      },
+      "whole_tumor": {
+        "verdict": "PARTIALLY SUPPORTED",
+        "reason": "Dice 0.7335 between 0.5 and 0.8"
+      },
+      "tumor_core": {
+        "verdict": "SUPPORTED",
+        "reason": "Dice 0.8511 >= 0.8"
+      }
+    }
+  },
+  "overall": {
+    "segmentation_vs_ground_truth": {
+      "verdict": "PARTIALLY SUPPORTED",
+      "reason": "Dice 0.7335 between 0.5 and 0.8"
+    },
+    "guideline_claims_verified": "4/7",
+    "topics_without_guideline_coverage": [],
+    "rule_flags": [
+      "Enhancing tumor predicted without a non-enhancing/necrotic core.",
+      "Ground truth contains non_enhancing_core but the model predicted none (missed).",
+      "Low agreement for non_enhancing_core (Dice 0.0).",
+      "Model predicted edema but ground truth contains none (possible false positive).",
+      "Low agreement for edema (Dice 0.0)."
+    ],
+    "integrity_ok": true,
+    "conformance": "2/3 consistent"
+  },
+  "claims": [
+    {
+      "claim": "The model predicted an enhancing tumor region with a Dice score of 0.8316, which is considered supported.",
+      "topic": "region_enhancing_tumor",
+      "evidence_type": "metrics",
+      "doc_ids": [],
+      "fig_ids": [],
+      "supporting_quote": "",
+      "verdict": "SUPPORTED",
+      "comment": "The Dice score of 0.8316 for enhancing tumor meets the 'SUPPORTED' threshold (>= 0.8).",
+      "llm_verdict": "SUPPORTED",
+      "final_verdict": "SUPPORTED",
+      "verification": "not machine-verified (see code-computed tables)"
+    },
+    {
+      "claim": "The model's enhancing tumor region is brighter than normal brain on contrast T1, consistent with guideline criteria.",
+      "topic": "region_enhancing_tumor",
+      "evidence_type": "guideline",
+      "doc_ids": [
+        5
+      ],
+      "fig_ids": [],
+      "supporting_quote": "(C) T1-weighted gadolinium-enhanced sagittal MRI scan demonstrates further the extent of complex heterogenous tumor.",
+      "verdict": "CONSISTENT",
+      "comment": "The measured model value (1.247) for enhancing tumor brightness on contrast T1 is consistent with the guideline criterion.",
+      "llm_verdict": "INSUFFICIENT EVIDENCE",
+      "final_verdict": "INSUFFICIENT EVIDENCE",
+      "verification": "invalid verdict replaced; quote verified in cited excerpt"
+    },
+    {
+      "claim": "Enhancing tumor is a recognized imaging feature discussed in guidelines.",
+      "topic": "region_enhancing_tumor",
+      "evidence_type": "guideline",
+      "doc_ids": [
+        5
+      ],
+      "fig_ids": [],
+      "supporting_quote": "(C) T1-weighted gadolinium-enhanced sagittal MRI scan demonstrates further the extent of complex heterogenous tumor.",
+      "verdict": "SUPPORTED",
+      "comment": "Guidelines provide descriptions of enhancing tumor characteristics.",
+      "llm_verdict": "SUPPORTED",
+      "final_verdict": "SUPPORTED",
+      "verification": "quote verified in cited excerpt"
+    },
+    {
+      "claim": "The model predicted peritumoral edema, but it was absent in the ground truth, resulting in a Dice score of 0.0.",
+      "topic": "region_edema",
+      "evidence_type": "metrics",
+      "doc_ids": [],
+      "fig_ids": [],
+      "supporting_quote": "",
+      "verdict": "NOT SUPPORTED",
+      "comment": "The model predicted edema (8.066 mL) where ground truth had none (0.0 mL), leading to a Dice of 0.0.",
+      "llm_verdict": "NOT SUPPORTED",
+      "final_verdict": "NOT SUPPORTED",
+      "verification": "not machine-verified (see code-computed tables)"
+    },
+    {
+      "claim": "The model's edema region is brighter than normal brain on T2-FLAIR, consistent with guideline criteria.",
+      "topic": "region_edema",
+      "evidence_type": "guideline",
+      "doc_ids": [
+        1
+      ],
+      "fig_ids": [],
+      "supporting_quote": "The \u201cT2-FLAIR\u201d mismatch sign occurs in well-circumscribed tumors that show homoge- neous hyperintensity on T2-weighted images with central signal drop-out and a thin rim of residual hyperintensity on T2-weighted fluid-attenuated in- version recovery (FLAIR) images.",
+      "verdict": "CONSISTENT",
+      "comment": "The measured model value (0.909) for edema brightness on T2-FLAIR is consistent with the guideline criterion.",
+      "llm_verdict": "INSUFFICIENT EVIDENCE",
+      "final_verdict": "INSUFFICIENT EVIDENCE",
+      "verification": "invalid verdict replaced; quote verified in cited excerpt"
+    },
+    {
+      "claim": "The model's edema region is inconsistent with the guideline criterion for lying around the tumor core.",
+      "topic": "region_edema",
+      "evidence_type": "guideline",
+      "doc_ids": [],
+      "fig_ids": [],
+      "supporting_quote": "A,A na x i a lT 2 - w e i g h t e d scan shows a large, left parieto-occipital mass with little surrounding edema.B, The mass exhibits hemorrhage on susceptibility-weighted imaging and no enhancement following contrast adminis- tration (C).",
+      "verdict": "INCONSISTENT",
+      "comment": "The model's edema region did not meet the criterion of having >= 50% of the core within 3 voxels of edema.",
+      "llm_verdict": "INSUFFICIENT EVIDENCE",
+      "final_verdict": "INSUFFICIENT EVIDENCE",
+      "verification": "invalid verdict replaced; no valid [DOC n] cited"
+    },
+    {
+      "claim": "Peritumoral edema is a recognized imaging feature discussed in guidelines.",
+      "topic": "region_edema",
+      "evidence_type": "guideline",
+      "doc_ids": [
+        1
+      ],
+      "fig_ids": [],
+      "supporting_quote": "The \u201cT2-FLAIR\u201d mismatch sign occurs in well-circumscribed tumors that show homoge- neous hyperintensity on T2-weighted images with central signal drop-out and a thin rim of residual hyperintensity on T2-weighted fluid-attenuated in- version recovery (FLAIR) images.",
+      "verdict": "SUPPORTED",
+      "comment": "Guidelines discuss the appearance of edema on MRI.",
+      "llm_verdict": "SUPPORTED",
+      "final_verdict": "SUPPORTED",
+      "verification": "quote verified in cited excerpt"
+    },
+    {
+      "claim": "The model did not predict any non-enhancing tumor core, which was present in the ground truth (0.828 mL).",
+      "topic": "region_non_enhancing_core",
+      "evidence_type": "metrics",
+      "doc_ids": [],
+      "fig_ids": [],
+      "supporting_quote": "",
+      "verdict": "NOT SUPPORTED",
+      "comment": "The model completely missed the non-enhancing core (Dice 0.0) which was present in ground truth.",
+      "llm_verdict": "NOT SUPPORTED",
+      "final_verdict": "NOT SUPPORTED",
+      "verification": "not machine-verified (see code-computed tables)"
+    },
+    {
+      "claim": "The criterion that necrotic or non-enhancing core is darker on contrast T1 than enhancing tumor was not testable for the model.",
+      "topic": "region_non_enhancing_core",
+      "evidence_type": "rule",
+      "doc_ids": [],
+      "fig_ids": [],
+      "supporting_quote": "",
+      "verdict": "NOT TESTABLE",
+      "comment": "Since the model did not predict non-enhancing core, this criterion could not be evaluated for its output.",
+      "llm_verdict": "INSUFFICIENT EVIDENCE",
+      "final_verdict": "INSUFFICIENT EVIDENCE",
+      "verification": "invalid verdict replaced; not machine-verified (see code-computed tables)"
+    },
+    {
+      "claim": "Lack of enhancement is a recognized imaging feature in guidelines.",
+      "topic": "region_non_enhancing_core",
+      "evidence_type": "guideline",
+      "doc_ids": [
+        2
+      ],
+      "fig_ids": [],
+      "supporting_quote": "T1-weighted gadolinium-enhanced axial MRI scan shows signal hypointensity (ar- rows) and lack of enhancement, which is typical in tumors",
+      "verdict": "SUPPORTED",
+      "comment": "Guidelines discuss tumors that exhibit a lack of enhancement.",
+      "llm_verdict": "SUPPORTED",
+      "final_verdict": "SUPPORTED",
+      "verification": "quote verified in cited excerpt"
+    },
+    {
+      "claim": "The whole tumor region achieved a Dice score of 0.7335, which is partially supported.",
+      "topic": "case_specific",
+      "evidence_type": "metrics",
+      "doc_ids": [],
+      "fig_ids": [],
+      "supporting_quote": "",
+      "verdict": "PARTIALLY SUPPORTED",
+      "comment": "The Dice score of 0.7335 for the whole tumor falls between 0.5 and 0.8, indicating partial support.",
+      "llm_verdict": "PARTIALLY SUPPORTED",
+      "final_verdict": "PARTIALLY SUPPORTED",
+      "verification": "not machine-verified (see code-computed tables)"
+    },
+    {
+      "claim": "The tumor core region achieved a Dice score of 0.8511, which is supported.",
+      "topic": "case_specific",
+      "evidence_type": "metrics",
+      "doc_ids": [],
+      "fig_ids": [],
+      "supporting_quote": "",
+      "verdict": "SUPPORTED",
+      "comment": "The Dice score of 0.8511 for the tumor core meets the 'SUPPORTED' threshold (>= 0.8).",
+      "llm_verdict": "SUPPORTED",
+      "final_verdict": "SUPPORTED",
+      "verification": "not machine-verified (see code-computed tables)"
+    },
+    {
+      "claim": "Pathologic analysis and radiologist review remain the standard of care for brain tumor diagnosis.",
+      "topic": "clinical_correlation",
+      "evidence_type": "guideline",
+      "doc_ids": [
+        8
+      ],
+      "fig_ids": [],
+      "supporting_quote": "pathologic analysis will remain the standard of care in brain tumor diagnosis for the foreseeable future and will not soon be displaced by noninvasive imaging diagnosis",
+      "verdict": "SUPPORTED",
+      "comment": "Guidelines emphasize the continued importance of pathologic analysis and expert review over automated methods.",
+      "llm_verdict": "SUPPORTED",
+      "final_verdict": "SUPPORTED",
+      "verification": "quote verified in cited excerpt"
+    },
+    {
+      "claim": "Automated segmentation outputs are not clinical diagnoses and require confirmation.",
+      "topic": "segmentation_limitations",
+      "evidence_type": "rule",
+      "doc_ids": [],
+      "fig_ids": [],
+      "supporting_quote": "",
+      "verdict": "SUPPORTED",
+      "comment": "The provided evidence explicitly states that the output is not a clinical diagnosis and mean confidence does not establish accuracy.",
+      "llm_verdict": "SUPPORTED",
+      "final_verdict": "SUPPORTED",
+      "verification": "not machine-verified (see code-computed tables)"
+    }
+  ],
+  "model_finding": {
+    "regions_predicted": [
+      "peritumoral edema",
+      "enhancing tumor"
+    ],
+    "regions_not_predicted": [
+      "non-enhancing tumor core"
+    ],
+    "automatic_consistency_checks": [
+      "Enhancing tumor predicted without a non-enhancing/necrotic core.",
+      "Ground truth contains non_enhancing_core but the model predicted none (missed).",
+      "Low agreement for non_enhancing_core (Dice 0.0).",
+      "Model predicted edema but ground truth contains none (possible false positive).",
+      "Low agreement for edema (Dice 0.0)."
+    ]
+  },
+  "derived": {
+    "labels_in_volume": [
+      0,
+      2,
+      3
+    ],
+    "geometry_note": "evaluation in model space (brain crop resized to 96x96x64); MRI and ground truth went through the same transforms, labels with nearest-neighbour; voxel size = original spacing x crop/resize factor, so mL and mm values are approximate",
+    "voxel_spacing_mm": [
+      1.4792,
+      1.8333,
+      2.2969
+    ],
+    "lesion": {
+      "n_connected_components": 2,
+      "largest_component_share": 0.799,
+      "centroid_voxel": [
+        48.7,
+        36.7,
+        18.7
+      ],
+      "approx_laterality": "near midline (approximate: relative to the cropped brain volume and the image orientation metadata)"
+    },
+    "model_probability_confidence": {
+      "available": true,
+      "non_enhancing_core": null,
+      "edema": {
+        "mean_probability": 0.6925,
+        "fraction_below_0.6": 0.2826
+      },
+      "enhancing_tumor": {
+        "mean_probability": 0.8947,
+        "fraction_below_0.6": 0.1017
+      }
+    },
+    "integrity_checks": [
+      "rag_features.json agrees with the prediction volume."
+    ]
+  },
+  "docs": [
+    {
+      "id": 1,
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).txt",
+      "page": 8,
+      "chunk_id": 32,
+      "text": "tu- mor grade. A recent systematic review and meta- analysis on the radiologic differences between subtypes of grade II and III gliomas, as defined in the 2016 edition, suggested that astrocytoma, IDH-mutant, is more often well-circumscribed than either astrocytoma, IDH-wildtype, or oligo- dendroglioma and displays less frequent contrast enhancement when considering grade II and III tumors under the 2016 WHO classification sys- tem (19). The \u201cT2-FLAIR\u201d mismatch sign occurs in well-circumscribed tumors that show homoge- neous hyperintensity on T2-weighted images with central signal drop-out and a thin rim of residual hyperintensity on T2-weighted fluid-attenuated in- version recovery (FLAIR) images. The appearance of mismatch has been suggested to be caused by the extremely long MRI T1 and T2 relaxation times of IDH-mutant gliomas relative to IDH-wildtype tumors (20). This sign is a highly specific and mod- erately sensitive imaging marker of astrocytoma, IDH-mutant, although false-positive findings can occur, particularly in children (21\u201323). An ex- ample of the T2-FLAIR mismatch sign is shown in Figure 3. T umor enhancement is frequently seen in WHO grade 3 and 4 tumors. However, the imaging",
+      "dense": 0.539,
+      "tfidf": 0.117
+    },
+    {
+      "id": 2,
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).txt",
+      "page": 7,
+      "chunk_id": 29,
+      "text": "Radiologist\u2019s Guide to the 202 1 WHO Central Nervous System Tumor Classification 500 radiology.rsna.org \u25a0 Radiology: Volume 304: Number 3\u2014September 2022 Figure 3: Images in a 32-year-old man with astrocytoma, IDH-mutant, central nervous system World Health Organization grade 2, harboring a canonical IDH1 (p.R132H) mutation as well as TP53 and ATRX mutations. No CDKN2A/B homozygous deletion was detected. (A) T2-weighted MRI and (B) T2-weighted fluid-attenuated inversion recovery (FLAIR) axial MRI scans demonstrate the presence of the T2-FLAIR mismatch sign (ar- rows), which is highly specific for astrocytoma, IDH-mutant. (C) T1-weighted gadolinium-enhanced axial MRI scan shows signal hypointensity (ar- rows) and lack of enhancement, which is typical in tumors that demonstrate true T2-FLAIR mismatch. Figure 4: Images in two different patients with oligodendroglioma, IDH-mutant and 1p/19q codeleted; both had canonical IDH1 mutation at immunohistochemistry and sequencing as well as 1p/19q codeletion at fluorescence in situ hybridization analysis. (A) Unenhanced axial head CT scan in a 41-year-old man with a central nervous system (CNS) World Health Organization (WHO) grade 2 tumor shows prominent calcification (arrow). (B) T2-weighted fluid-attenuated inversion recovery (FLAIR) axial",
+      "dense": 0.53,
+      "tfidf": 0.102
+    },
+    {
+      "id": 3,
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).txt",
+      "page": 7,
+      "chunk_id": 30,
+      "text": "at fluorescence in situ hybridization analysis. (A) Unenhanced axial head CT scan in a 41-year-old man with a central nervous system (CNS) World Health Organization (WHO) grade 2 tumor shows prominent calcification (arrow). (B) T2-weighted fluid-attenuated inversion recovery (FLAIR) axial MRI scan demonstrates poorly circumscribed margins (ar- rows), and (C) T1-weighted gadolinium-enhanced axial MRI scan shows a small region of enhancement (arrowhead). (D) Unenhanced axial head CT scan in a 42-year-old man with a bifrontal CNS WHO grade 3 tumor shows prominent calcification (arrow). (E) T2-weighted FLAIR axial MRI scan demonstrates a hyperintense internal cystic portion (arrow), and (F) T1-weighted gadolinium-enhanced axial MRI scan shows avid enhancement (arrowheads).",
+      "dense": 0.538,
+      "tfidf": 0.058
+    },
+    {
+      "id": 4,
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).txt",
+      "page": 9,
+      "chunk_id": 40,
+      "text": "of contrast enhancement (arrow), while (C) diffusion- weighted axial MRI scan shows tumor hyperintensity due to diffusion restriction (arrowhead). Figure 8: Images in a 3-year-old girl with diffuse pediatric-type high-grade glioma, H3-wildtype and IDH-wildtype, in the posterior left temporal lobe. The tumor showed presence of MYCN amplifi- cation and could be further subclassified as diffuse pediatric-type high-grade glioma MYCN subtype. (A) T2-weighted axial MRI scan shows a well-circumscribed solid and cystic mass (arrows). (B) T1- weighted gadolinium-enhanced axial MRI scan demonstrates thin peripheral enhancement (arrows).",
+      "dense": 0.507,
+      "tfidf": 0.042
+    },
+    {
+      "id": 5,
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).txt",
+      "page": 10,
+      "chunk_id": 44,
+      "text": "tumor loca- tion, possibly reflecting longstanding communicating hydrocephalus from tumor seeding and/or underlying parenchymal volume loss. (C) T1-weighted gadolinium-enhanced sagittal MRI scan demonstrates further the extent of complex heterogenous tumor. Arrowhead indicates ventricular enlargement. Figure 10: Images in a 6-year-old boy with angiocentric glioma. (A) T2-weighted axial MRI scan shows a predominately hyperintense lesion (arrows) involving cortex and subcortical white matter in the right middle and superior temporal gyri. (B) T1-weighted axial MRI scan obtained before administration of a gadolinium-based contrast agent demonstrates intrinsic T1 hyperintensity (arrows), while (C) gadolinium-enhanced T1-weighted axial MRI scan shows no superimposed enhancement.",
+      "dense": 0.611,
+      "tfidf": 0.188
+    },
+    {
+      "id": 6,
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).txt",
+      "page": 5,
+      "chunk_id": 21,
+      "text": "assess copy number alterations, such as EGFR amplification, CDKN2A/B homo- zygous deletion, and 1p/19q codeletion. Fluorescence in situ hybridization remains a commonly used technique, with the advantage of being relatively inexpensive with faster turn- around times, although false-positive and false-negative find- ings may occur (13). Genome-wide copy number arrays are also widely used to detect copy number changes and are more specific in the detection of whole chromosome and/or chromo- somal arm gains or losses. Many next-generation sequencing panels are validated to detect copy number alterations in addi- tion to sequence alterations. Copy number can also be derived from methylation array, an emerging technology newly incor- porated into the 2021 fifth edition. DNA methylation profiling has emerged as a powerful new technique in the identification of new entities and molecular subgroups and the classification of CNS tumors (14). A meth- ylation profile is generated from tumor DNA, and a machine learning algorithm matches the profile to a reference set to gen- erate a calibrated score, with a score of 0.84 or higher or 0.9 or higher commonly used as a",
+      "dense": 0.388,
+      "tfidf": 0.056
+    },
+    {
+      "id": 7,
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).txt",
+      "page": 5,
+      "chunk_id": 22,
+      "text": "ylation profile is generated from tumor DNA, and a machine learning algorithm matches the profile to a reference set to gen- erate a calibrated score, with a score of 0.84 or higher or 0.9 or higher commonly used as a cutoff to define a \u201cmatch\u201d to a particular entity. Methylation profiling is particularly useful for pediatric and embryonal tumors, including medulloblastoma, ependymoma, and atypical teratoid rhabdoid tumor. However, methylation profiling is currently available at only a limited number of institutions and, while helpful in some clinical sce- narios, such as those described earlier, it may provide mislead- ing or noncontributory profiles in others and a subset of tumors cannot be definitively classified by using methylation profiling (ranging from 12% to 44% across studies) (14\u201316). As with all the molecular techniques, methylation profiling is most power- ful when integrated with histologic and other molecular infor- mation; it should not be viewed as a replacement for existing classification schemes. Tumor \u201cFamilies\u201d The 12 chapters of the 2021 fifth edition cover the full spec- trum of CNS neoplasms, including metastatic disease. Each chapter",
+      "dense": 0.38,
+      "tfidf": 0.064
+    },
+    {
+      "id": 8,
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).txt",
+      "page": 12,
+      "chunk_id": 51,
+      "text": "characteristic imaging findings, and some findings specifically reflect molecu- lar tumor diagnoses, such as the T2-FLAIR mismatch sign in astrocytoma, IDH-mutant (21). Table 4 summarizes the com- mon imaging features of several adult-type and pediatric-type diffuse gliomas. Despite the frequent ability of imaging to help predict tumor pathologic characteristics, the growing primacy of molecular characterization in tumor classification makes it clear that pathologic analysis will remain the standard of care in brain tumor diagnosis for the foreseeable future and will not soon be displaced by noninvasive imaging diagnosis or radiogenomic analysis. This is not to say that the role of radiology in the pre- Figure 12: Images in a 20-year-old woman with polymorphous low-grade neuroepithelial tumor of the young, or PLNTY, harboring BRAF p.V600E mutation identified with immunohistochemistry. (A) T2-weighted axial MRI scan shows a well-circumscribed right temporal mass with hyper- intense cystic components (arrow), while (B) susceptibility-weighted axial MRI scan demonstrates a focal central T2-hypointensity corresponding to dense calcification (arrow). (C) T1-weighted gadolinium-enhanced axial MRI scan displays a small amount of enhancement along the tumor margin (arrowhead). Essential diagnostic",
+      "dense": 0.566,
+      "tfidf": 0.047
+    }
+  ],
+  "audit": {
+    "unsupported_statements": [
+      {
+        "statement": "These findings underscore the inherent limitations of automated segmentation, particularly in differentiating all tumor sub-regions, and highlight the critical need for comprehensive radiologist review and clinical correlation to ensure accurate diagnosis and patient management.",
+        "reason": "The phrase 'critical need for comprehensive radiologist review and clinical correlation to ensure accurate diagnosis and patient management' reads as treatment advice and a recommendation for clinical practice, which goes beyond factual reporting of model performance or limitations. While evidence states the model output is not a clinical diagnosis and that pathologic analysis is the standard of care for diagnosis, the report's statement is prescriptive regarding patient management."
+      }
+    ],
+    "summary": "One statement in the 'overall_conclusion' section was identified as reading like treatment advice or a recommendation for clinical practice, specifically regarding the 'critical need' for radiologist review and clinical correlation for 'accurate diagnosis and patient management'. All other statements in the report are supported by the provided evidence."
+  },
+  "warnings": [
+    "Numbers in the LLM text not found in the evidence: 0.909, 1.247, 79.9",
+    "Self-audit flagged 1 statement(s); see Appendix D."
+  ],
+  "llm_output": {
+    "model_derived_finding": "The automated segmentation model predicted regions corresponding to peritumoral edema and enhancing tumor for patient BraTS-SSA-00009-000, totaling 5817 voxels. The model did not predict any non-enhancing tumor core. The predicted lesion is near the midline and consists of two connected components, with the largest component comprising 79.9% of the total predicted tumor volume.",
+    "claims": [
+      {
+        "claim": "The model predicted an enhancing tumor region with a Dice score of 0.8316, which is considered supported.",
+        "topic": "region_enhancing_tumor",
+        "evidence_type": "metrics",
+        "doc_ids": [],
+        "fig_ids": [],
+        "supporting_quote": "",
+        "verdict": "SUPPORTED",
+        "comment": "The Dice score of 0.8316 for enhancing tumor meets the 'SUPPORTED' threshold (>= 0.8)."
+      },
+      {
+        "claim": "The model's enhancing tumor region is brighter than normal brain on contrast T1, consistent with guideline criteria.",
+        "topic": "region_enhancing_tumor",
+        "evidence_type": "guideline",
+        "doc_ids": [
+          5
+        ],
+        "fig_ids": [],
+        "supporting_quote": "(C) T1-weighted gadolinium-enhanced sagittal MRI scan demonstrates further the extent of complex heterogenous tumor.",
+        "verdict": "CONSISTENT",
+        "comment": "The measured model value (1.247) for enhancing tumor brightness on contrast T1 is consistent with the guideline criterion."
+      },
+      {
+        "claim": "Enhancing tumor is a recognized imaging feature discussed in guidelines.",
+        "topic": "region_enhancing_tumor",
+        "evidence_type": "guideline",
+        "doc_ids": [
+          5
+        ],
+        "fig_ids": [],
+        "supporting_quote": "(C) T1-weighted gadolinium-enhanced sagittal MRI scan demonstrates further the extent of complex heterogenous tumor.",
+        "verdict": "SUPPORTED",
+        "comment": "Guidelines provide descriptions of enhancing tumor characteristics."
+      },
+      {
+        "claim": "The model predicted peritumoral edema, but it was absent in the ground truth, resulting in a Dice score of 0.0.",
+        "topic": "region_edema",
+        "evidence_type": "metrics",
+        "doc_ids": [],
+        "fig_ids": [],
+        "supporting_quote": "",
+        "verdict": "NOT SUPPORTED",
+        "comment": "The model predicted edema (8.066 mL) where ground truth had none (0.0 mL), leading to a Dice of 0.0."
+      },
+      {
+        "claim": "The model's edema region is brighter than normal brain on T2-FLAIR, consistent with guideline criteria.",
+        "topic": "region_edema",
+        "evidence_type": "guideline",
+        "doc_ids": [
+          1
+        ],
+        "fig_ids": [],
+        "supporting_quote": "The \u201cT2-FLAIR\u201d mismatch sign occurs in well-circumscribed tumors that show homoge- neous hyperintensity on T2-weighted images with central signal drop-out and a thin rim of residual hyperintensity on T2-weighted fluid-attenuated in- version recovery (FLAIR) images.",
+        "verdict": "CONSISTENT",
+        "comment": "The measured model value (0.909) for edema brightness on T2-FLAIR is consistent with the guideline criterion."
+      },
+      {
+        "claim": "The model's edema region is inconsistent with the guideline criterion for lying around the tumor core.",
+        "topic": "region_edema",
+        "evidence_type": "guideline",
+        "doc_ids": [],
+        "fig_ids": [],
+        "supporting_quote": "A,A na x i a lT 2 - w e i g h t e d scan shows a large, left parieto-occipital mass with little surrounding edema.B, The mass exhibits hemorrhage on susceptibility-weighted imaging and no enhancement following contrast adminis- tration (C).",
+        "verdict": "INCONSISTENT",
+        "comment": "The model's edema region did not meet the criterion of having >= 50% of the core within 3 voxels of edema."
+      },
+      {
+        "claim": "Peritumoral edema is a recognized imaging feature discussed in guidelines.",
+        "topic": "region_edema",
+        "evidence_type": "guideline",
+        "doc_ids": [
+          1
+        ],
+        "fig_ids": [],
+        "supporting_quote": "The \u201cT2-FLAIR\u201d mismatch sign occurs in well-circumscribed tumors that show homoge- neous hyperintensity on T2-weighted images with central signal drop-out and a thin rim of residual hyperintensity on T2-weighted fluid-attenuated in- version recovery (FLAIR) images.",
+        "verdict": "SUPPORTED",
+        "comment": "Guidelines discuss the appearance of edema on MRI."
+      },
+      {
+        "claim": "The model did not predict any non-enhancing tumor core, which was present in the ground truth (0.828 mL).",
+        "topic": "region_non_enhancing_core",
+        "evidence_type": "metrics",
+        "doc_ids": [],
+        "fig_ids": [],
+        "supporting_quote": "",
+        "verdict": "NOT SUPPORTED",
+        "comment": "The model completely missed the non-enhancing core (Dice 0.0) which was present in ground truth."
+      },
+      {
+        "claim": "The criterion that necrotic or non-enhancing core is darker on contrast T1 than enhancing tumor was not testable for the model.",
+        "topic": "region_non_enhancing_core",
+        "evidence_type": "rule",
+        "doc_ids": [],
+        "fig_ids": [],
+        "supporting_quote": "",
+        "verdict": "NOT TESTABLE",
+        "comment": "Since the model did not predict non-enhancing core, this criterion could not be evaluated for its output."
+      },
+      {
+        "claim": "Lack of enhancement is a recognized imaging feature in guidelines.",
+        "topic": "region_non_enhancing_core",
+        "evidence_type": "guideline",
+        "doc_ids": [
+          2
+        ],
+        "fig_ids": [],
+        "supporting_quote": "T1-weighted gadolinium-enhanced axial MRI scan shows signal hypointensity (ar- rows) and lack of enhancement, which is typical in tumors",
+        "verdict": "SUPPORTED",
+        "comment": "Guidelines discuss tumors that exhibit a lack of enhancement."
+      },
+      {
+        "claim": "The whole tumor region achieved a Dice score of 0.7335, which is partially supported.",
+        "topic": "case_specific",
+        "evidence_type": "metrics",
+        "doc_ids": [],
+        "fig_ids": [],
+        "supporting_quote": "",
+        "verdict": "PARTIALLY SUPPORTED",
+        "comment": "The Dice score of 0.7335 for the whole tumor falls between 0.5 and 0.8, indicating partial support."
+      },
+      {
+        "claim": "The tumor core region achieved a Dice score of 0.8511, which is supported.",
+        "topic": "case_specific",
+        "evidence_type": "metrics",
+        "doc_ids": [],
+        "fig_ids": [],
+        "supporting_quote": "",
+        "verdict": "SUPPORTED",
+        "comment": "The Dice score of 0.8511 for the tumor core meets the 'SUPPORTED' threshold (>= 0.8)."
+      },
+      {
+        "claim": "Pathologic analysis and radiologist review remain the standard of care for brain tumor diagnosis.",
+        "topic": "clinical_correlation",
+        "evidence_type": "guideline",
+        "doc_ids": [
+          8
+        ],
+        "fig_ids": [],
+        "supporting_quote": "pathologic analysis will remain the standard of care in brain tumor diagnosis for the foreseeable future and will not soon be displaced by noninvasive imaging diagnosis",
+        "verdict": "SUPPORTED",
+        "comment": "Guidelines emphasize the continued importance of pathologic analysis and expert review over automated methods."
+      },
+      {
+        "claim": "Automated segmentation outputs are not clinical diagnoses and require confirmation.",
+        "topic": "segmentation_limitations",
+        "evidence_type": "rule",
+        "doc_ids": [],
+        "fig_ids": [],
+        "supporting_quote": "",
+        "verdict": "SUPPORTED",
+        "comment": "The provided evidence explicitly states that the output is not a clinical diagnosis and mean confidence does not establish accuracy."
+      }
+    ],
+    "visual_observations": "The MRI overlay images show the model's enhancing tumor (yellow) largely aligning with the ground truth enhancing tumor across axial, coronal, and sagittal planes (e.g., axial #13, coronal #42, sagittal #50, axial #15). The model's prediction pixels for enhancing tumor are slightly higher than ground truth in these slices. However, the model predicted peritumoral edema (green) in several slices (e.g., coronal #42, sagittal #50, axial #38), while the ground truth shows no edema in any of the provided slices. Conversely, the model did not predict any non-enhancing core (red), despite the ground truth showing its presence in multiple slices (e.g., axial #13, coronal #42, sagittal #50, axial #15).",
+    "discrepancies_and_limitations": "The model predicted enhancing tumor without a non-enhancing/necrotic core, while the ground truth contained non-enhancing core that the model missed. This resulted in low agreement for non-enhancing core (Dice 0.0). Additionally, the model predicted edema which was absent in the ground truth, indicating a false positive and leading to low agreement (Dice 0.0). The model's edema region was also inconsistent with the guideline criterion for lying around the tumor core. General limitations include that mean confidence does not establish segmentation accuracy, the class mapping requires confirmation from the training code, and this output is not a clinical diagnosis.",
+    "overall_conclusion": "The model demonstrated strong performance in segmenting the enhancing tumor region (Dice 0.8316) and the overall tumor core (Dice 0.8511), with its enhancing tumor consistent with guideline criteria for brightness on contrast T1. However, significant discrepancies were observed: the model completely missed the non-enhancing tumor core present in the ground truth and falsely predicted peritumoral edema where none was present in the ground truth, and this predicted edema was not consistently located around the tumor core. These findings underscore the inherent limitations of automated segmentation, particularly in differentiating all tumor sub-regions, and highlight the critical need for comprehensive radiologist review and clinical correlation to ensure accurate diagnosis and patient management."
+  },
+  "system_prompt": "You are assisting with a research report that validates the output of an automated MRI brain tumor segmentation model against reference guideline excerpts.\n\nRules:\n- Use only the evidence provided. Do not invent findings, numbers, or citations.\n- Describe the result as a \"model-derived finding\" (which regions were segmented). Do NOT give a diagnosis, tumor type, grade, prognosis, or treatment advice.\n- Quantitative agreement with ground truth is judged by code. Do not recompute or restate metrics; refer to them qualitatively or copy numbers exactly.\n- Every guideline-based claim must cite [DOC n] ids from the excerpts AND include a short verbatim quote (under 25 words) copied exactly from the cited excerpt. If no excerpt covers the point, or the topic is marked NO GUIDELINE COVERAGE, the verdict must be INSUFFICIENT EVIDENCE.\n- If a region was not predicted, say the model did not predict it. Do not say it is absent.\n- Use the slice facts for what the overlays show. Colors: red = label 1, green = label 2, yellow = label 3.\n- State limitations of automated segmentation and the need for radiologist review and clinical correlation.\n- Guideline figures may be shown as images labelled [FIG n]. You may cite them with evidence_type \"figure\" and fig_ids to say what a figure illustrates and whether the overlay looks consistent with it. Never say a figure proves or confirms the model's segmentation. If no figures are provided, do not use evidence_type \"figure\".\n- The guideline conformance results are computed by code from the MRI and the mask. You may refer to them qualitatively, but never change or contradict them.\n- Respond with valid JSON only, in exactly the schema requested.",
+  "model": "gemini-2.5-flash",
+  "timestamp": "2026-11-01 11:11",
+  "lesion": {
+    "n_connected_components": 2,
+    "largest_component_share": 0.799,
+    "centroid_voxel": [
+      48.7,
+      36.7,
+      18.7
+    ],
+    "approx_laterality": "near midline (approximate: relative to the cropped brain volume and the image orientation metadata)"
+  },
+  "confidence": {
+    "available": true,
+    "non_enhancing_core": null,
+    "edema": {
+      "mean_probability": 0.6925,
+      "fraction_below_0.6": 0.2826
+    },
+    "enhancing_tumor": {
+      "mean_probability": 0.8947,
+      "fraction_below_0.6": 0.1017
+    }
+  },
+  "geometry_note": "evaluation in model space (brain crop resized to 96x96x64); MRI and ground truth went through the same transforms, labels with nearest-neighbour; voxel size = original spacing x crop/resize factor, so mL and mm values are approximate",
+  "topic_docs": {
+    "region_edema": [
+      1,
+      2
+    ],
+    "region_non_enhancing_core": [
+      3,
+      4
+    ],
+    "region_enhancing_tumor": [
+      5,
+      4
+    ],
+    "segmentation_limitations": [
+      6,
+      7
+    ],
+    "clinical_correlation": [
+      8,
+      2
+    ],
+    "case_pattern": [
+      8,
+      5
+    ]
+  },
+  "figures": [
+    {
+      "id": 1,
+      "source": "zj4928 (1).pdf",
+      "page": 6,
+      "path": "C:\\Users\\sanja\\OneDrive\\Pictures\\my projects\\Desktop\\cerebra\\data\\extracted_figures\\zj4928 (1)_p6_0.png",
+      "caption": "FIG 4. Pediatric-type diffuse high-grade gliomas. Diffuse midline glioma, H3K27-altered in an 8-year-old girl with cranial neuropathies. Axial T2",
+      "score": 0.834,
+      "via": "overlay image"
+    },
+    {
+      "id": 2,
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).pdf",
+      "page": 10,
+      "path": "C:\\Users\\sanja\\OneDrive\\Pictures\\my projects\\Desktop\\cerebra\\data\\extracted_figures\\johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1)_p10_0.png",
+      "caption": "Figure 9: Images in a 5-month-old boy with infant-type hemispheric glioma. This tumor shows ALK overexpression and harbors a fusion between the",
+      "score": 0.824,
+      "via": "overlay image"
+    },
+    {
+      "id": 3,
+      "source": "zj4928 (1).pdf",
+      "page": 9,
+      "path": "C:\\Users\\sanja\\OneDrive\\Pictures\\my projects\\Desktop\\cerebra\\data\\extracted_figures\\zj4928 (1)_p9_0.png",
+      "caption": "FIG 10. Embryonal tumor with multilayered rosettes in a 1-year-old girl. A,A na x i a lT 2 - w e i g h t e d",
+      "score": 0.334,
+      "via": "text query: region_enhancing_tumor"
+    },
+    {
+      "id": 4,
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).pdf",
+      "page": 7,
+      "path": "C:\\Users\\sanja\\OneDrive\\Pictures\\my projects\\Desktop\\cerebra\\data\\extracted_figures\\johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1)_p7_1.png",
+      "caption": "Figure 3: Images in a 32-year-old man with astrocytoma, IDH-mutant, central nervous system World Health Organization grade 2, harboring a",
+      "score": 0.334,
+      "via": "text query: region_enhancing_tumor"
+    },
+    {
+      "id": 5,
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).pdf",
+      "page": 9,
+      "path": "C:\\Users\\sanja\\OneDrive\\Pictures\\my projects\\Desktop\\cerebra\\data\\extracted_figures\\johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1)_p9_1.png",
+      "caption": "Figure 7: Images in a 20-year-old woman with diffuse hemispheric glioma, H3 G34-mutant harboring H3\u20133A p.G35 (G34) gene mutation in",
+      "score": 0.329,
+      "via": "text query: region_edema"
+    },
+    {
+      "id": 6,
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).pdf",
+      "page": 8,
+      "path": "C:\\Users\\sanja\\OneDrive\\Pictures\\my projects\\Desktop\\cerebra\\data\\extracted_figures\\johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1)_p8_1.png",
+      "caption": "Figure 5: Images in a 2-year-old girl with diffuse midline glioma, H3 K27-altered. (A) T2-",
+      "score": 0.328,
+      "via": "text query: region_edema"
+    }
+  ],
+  "queries": [
+    {
+      "topic": "region_edema",
+      "query": "peritumoral edema appearance on T2 FLAIR MRI in brain tumors",
+      "source": "fixed base query"
+    },
+    {
+      "topic": "region_edema",
+      "query": "FLAIR hyperintensity surrounding a brain tumor includes edema and infiltrating tumor",
+      "source": "fixed base query"
+    },
+    {
+      "topic": "region_non_enhancing_core",
+      "query": "non-enhancing tumor core and necrosis on MRI",
+      "source": "fixed base query"
+    },
+    {
+      "topic": "region_non_enhancing_core",
+      "query": "necrotic tumor core in brain tumor imaging",
+      "source": "fixed base query"
+    },
+    {
+      "topic": "region_enhancing_tumor",
+      "query": "enhancing tumor on contrast-enhanced T1-weighted MRI",
+      "source": "fixed base query"
+    },
+    {
+      "topic": "region_enhancing_tumor",
+      "query": "contrast enhancement and blood-brain barrier disruption in brain tumors",
+      "source": "fixed base query"
+    },
+    {
+      "topic": "segmentation_limitations",
+      "query": "limitations of automated brain tumor segmentation",
+      "source": "fixed base query"
+    },
+    {
+      "topic": "segmentation_limitations",
+      "query": "inter-rater variability and accuracy of tumor segmentation Dice score",
+      "source": "fixed base query"
+    },
+    {
+      "topic": "clinical_correlation",
+      "query": "MRI findings require clinical correlation and radiologist interpretation",
+      "source": "fixed base query"
+    },
+    {
+      "topic": "clinical_correlation",
+      "query": "imaging alone is not sufficient for diagnosis of brain tumor",
+      "source": "fixed base query"
+    },
+    {
+      "topic": "case_pattern",
+      "query": "MRI appearance of brain tumor with peritumoral edema, enhancing tumor",
+      "source": "built from the regions the model predicted"
+    },
+    {
+      "topic": "region_non_enhancing_core",
+      "query": "non-enhancing tumor core small or subtle on MRI and often missed by automated segmentation",
+      "source": "added by a rule from this case's findings"
+    },
+    {
+      "topic": "region_edema",
+      "query": "false positive peritumoral edema segmentation, causes and mimics on MRI",
+      "source": "added by a rule from this case's findings"
+    },
+    {
+      "topic": "region_enhancing_tumor",
+      "query": "overestimation of enhancing tumor volume by automated segmentation",
+      "source": "added by a rule from this case's findings"
+    },
+    {
+      "topic": "case_pattern",
+      "query": "enhancing tumor without a necrotic core imaging features",
+      "source": "added by a rule from this case's findings"
+    },
+    {
+      "topic": "case_pattern",
+      "query": "multifocal or multicomponent brain tumor on MRI",
+      "source": "added by a rule from this case's findings"
+    },
+    {
+      "topic": "segmentation_limitations",
+      "query": "why small tumor subregions get low Dice in automated segmentation",
+      "source": "added by a rule from this case's findings"
+    }
+  ],
+  "conformance": [
+    {
+      "id": "edema_flair",
+      "region": "Edema",
+      "criterion": "Edema region is brighter than normal brain on T2-FLAIR",
+      "guideline_quote": "The \u201cT2-FLAIR\u201d mismatch sign occurs in well-circumscribed tumors that show homoge- neous hyperintensity on T2-weighted images with central signal drop-out and a thin rim of residual hyperintensity on T2-weighted fluid-attenuated in- version recovery (FLAIR) images.",
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).txt",
+      "page": 8,
+      "measured_model": 0.909,
+      "measured_gt": null,
+      "threshold_text": "difference >= 0.5 SD",
+      "result": "CONSISTENT",
+      "note": "",
+      "gt_passes": "n/a"
+    },
+    {
+      "id": "enh_contrast",
+      "region": "Enhancing tumor",
+      "criterion": "Enhancing tumor is brighter than normal brain on contrast T1",
+      "guideline_quote": "(C) T1-weighted gadolinium-enhanced sagittal MRI scan demonstrates further the extent of complex heterogenous tumor.",
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).txt",
+      "page": 10,
+      "measured_model": 1.247,
+      "measured_gt": 1.453,
+      "threshold_text": "difference >= 0.5 SD",
+      "result": "CONSISTENT",
+      "note": "",
+      "gt_passes": "yes"
+    },
+    {
+      "id": "core_vs_enh",
+      "region": "Non-enhancing core",
+      "criterion": "Necrotic or non-enhancing core is darker on contrast T1 than enhancing tumor",
+      "guideline_quote": "The imaging appearance of diffuse midline glioma, H3 K27-altered, is widely variable, ranging from nonenhancing and infiltrative to enhancing and necrotic tumors (28,29), as shown in Figures 5 and 6.",
+      "source": "johnson-et-al-2022-a-radiologist-s-guide-to-the-2021-who-central-nervous-system-tumor-classification-part-i-key (1).txt",
+      "page": 9,
+      "measured_model": null,
+      "measured_gt": -0.422,
+      "threshold_text": "difference >= 0.5 SD",
+      "result": "NOT TESTABLE",
+      "note": "core or enhancing tumor absent (or tiny)",
+      "gt_passes": "no"
+    },
+    {
+      "id": "edema_surrounds",
+      "region": "Edema",
+      "criterion": "Edema lies around the tumor core",
+      "guideline_quote": "A,A na x i a lT 2 - w e i g h t e d scan shows a large, left parieto-occipital mass with little surrounding edema.B, The mass exhibits hemorrhage on susceptibility-weighted imaging and no enhancement following contrast adminis- tration (C).",
+      "source": "zj4928 (1).txt",
+      "page": 9,
+      "measured_model": 0.157,
+      "measured_gt": null,
+      "threshold_text": ">= 50% of core within 3 voxels of edema",
+      "result": "INCONSISTENT",
+      "note": "",
+      "gt_passes": "n/a"
+    }
+  ]
+}
